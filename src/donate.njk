@@ -2,7 +2,9 @@
 layout: layouts/base.njk
 permalink: "/support/"
 title: Support Berry House
+description: "Support Berry House community infrastructure, independent writing, and accessible web work."
 ---
+{% from "partials/icons.njk" import icon %}
 <h1 class="text-2xl font-bold mb-6">Support Berry House</h1>
 
 <div class="prose prose-lg dark:prose-invert max-w-none">
@@ -12,7 +14,7 @@ title: Support Berry House
   <p>Ways you can support my work and help keep independent creation alive. If you enjoy my content and want to help keep it going, here are several ways to provide financial support:</p>
   {% endif %}
 
-  <h2><i class="fa-solid fa-coins" aria-hidden="true"></i> The Toonie Club</h2>
+  <h2>{{ icon('coins') }} The Toonie Club</h2>
   <p><strong><a href="https://brennan.day/toonie-club" target="_blank" rel="noopener">Join the Toonie Club</a></strong> — simple, sustainable monthly support. One tier, full access for everyone. Just $2 CAD/month (or pay whatever you want).</p>
 
   {% if site.donate.enabled %}
@@ -23,14 +25,14 @@ title: Support Berry House
     {% if site.donate.kofi %}
     <a href="https://ko-fi.com/{{ site.donate.kofi }}" target="_blank" rel="noopener"
        class="inline-flex items-center gap-2 px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors">
-      <i class="fa-solid fa-mug-saucer" aria-hidden="true"></i>
+      {{ icon('mug-saucer') }}
       <span>Ko-fi</span>
     </a>
     {% endif %}
     {% if site.donate.buymeacoffee %}
     <a href="https://buymeacoffee.com/{{ site.donate.buymeacoffee }}" target="_blank" rel="noopener"
        class="inline-flex items-center gap-2 px-6 py-3 bg-yellow-600 text-black rounded-lg hover:bg-yellow-700 transition-colors">
-      <i class="fa-solid fa-mug-saucer" aria-hidden="true"></i>
+      {{ icon('mug-saucer') }}
       <span>Buy Me a Coffee</span>
     </a>
     {% endif %}
@@ -38,18 +40,23 @@ title: Support Berry House
 
   {% if site.donate.github %}
   <h2>Ongoing Support</h2>
-  <p>For ongoing support, consider sponsoring on GitHub or Patreon:</p>
+  <p>For ongoing support, consider sponsoring on GitHub, Patreon, or Open Collective:</p>
 
   <div class="not-prose my-6 flex flex-wrap gap-4">
     <a href="https://github.com/sponsors/{{ site.donate.github }}" target="_blank" rel="noopener"
        class="inline-flex items-center gap-2 px-6 py-3 bg-gray-800 text-white rounded-lg hover:bg-gray-900 transition-colors">
-      <i class="fa-brands fa-github" aria-hidden="true"></i>
+      {{ icon('github') }}
       <span>GitHub Sponsors</span>
     </a>
     <a href="https://patreon.com/brennankbrown" target="_blank" rel="noopener"
-       class="inline-flex items-center gap-2 px-6 py-3 bg-orange-600 text-white rounded-lg hover:bg-orange-700 transition-colors">
-      <i class="fa-brands fa-patreon" aria-hidden="true"></i>
+       class="inline-flex items-center gap-2 px-6 py-3 bg-orange-700 text-white rounded-lg hover:bg-orange-800 transition-colors">
+      {{ icon('patreon') }}
       <span>Patreon</span>
+    </a>
+    <a href="https://opencollective.com/berryhouse" target="_blank" rel="noopener"
+       class="inline-flex items-center gap-2 px-6 py-3 bg-sky-700 text-white rounded-lg hover:bg-sky-800 transition-colors">
+      {{ icon('users') }}
+      <span>Open Collective</span>
     </a>
   </div>
   {% endif %}
@@ -60,6 +67,7 @@ title: Support Berry House
     <li><strong><a href="https://ko-fi.com/brennan" target="_blank" rel="noopener">Ko-fi</a></strong> — primary platform for monthly and one-time support (0–5% fees)</li>
     <li><strong><a href="https://github.com/sponsors/brennanbrown" target="_blank" rel="noopener">GitHub Sponsors</a></strong> — great for developers (0% fees, monthly payouts)</li>
     <li><strong><a href="https://patreon.com/brennankbrown" target="_blank" rel="noopener">Patreon</a></strong> — monthly support (8–12% fees, monthly payouts)</li>
+    <li><strong><a href="https://opencollective.com/berryhouse" target="_blank" rel="noopener">Open Collective</a></strong> — transparent collective support for Berry House community work</li>
     <li><strong><a href="https://buymeacoffee.com/brennan" target="_blank" rel="noopener">Buy Me a Coffee</a></strong> — memberships or one-time donations (5% fees, instant)</li>
     <li><strong><a href="https://brennanbrown.gumroad.com" target="_blank" rel="noopener">Gumroad</a></strong> — best for one-time donations and book sales (10% fees)</li>
     <li><strong><a href="https://paypal.me/brennankbrown" target="_blank" rel="noopener">PayPal</a></strong> — direct donations (2.9% + $0.30, instant)</li>
@@ -78,10 +86,10 @@ title: Support Berry House
 
   <h3>2. Star or Contribute</h3>
   <ul class="space-y-2">
-    <li><i class="fa-solid fa-star fa-fw" aria-hidden="true"></i> Star one of <a href="https://github.com/brennanbrown" target="_blank" rel="noopener">our repositories</a> on GitHub</li>
-    <li><i class="fa-solid fa-bug fa-fw" aria-hidden="true"></i> Open issues for bugs or feature requests</li>
-    <li><i class="fa-solid fa-code-pull-request fa-fw" aria-hidden="true"></i> Submit pull requests to improve our projects</li>
-    <li><i class="fa-solid fa-file-pen fa-fw" aria-hidden="true"></i> Help with documentation by correcting typos or adding examples</li>
+    <li>{{ icon('star') }} Star one of <a href="https://github.com/brennanbrown" target="_blank" rel="noopener">our repositories</a> on GitHub</li>
+    <li>{{ icon('bug') }} Open issues for bugs or feature requests</li>
+    <li>{{ icon('code-pull-request') }} Submit pull requests to improve our projects</li>
+    <li>{{ icon('file-pen') }} Help with documentation by correcting typos or adding examples</li>
   </ul>
 
   <h3>3. Refer a Client</h3>
@@ -93,9 +101,7 @@ title: Support Berry House
 
   <h3>4. Join the Community</h3>
   <ul class="space-y-2">
-    <li>Join <a href="https://discord.gg/4qdJecDNkt" target="_blank" rel="noopener">our Discord server</a></li>
     <li>Subscribe to the free tier of our <a href="https://patreon.com/brennankbrown" target="_blank" rel="noopener">Patreon</a></li>
-    <li>Attend a <a href="https://writeclub.ca/" target="_blank" rel="noopener">Write Club</a> meeting (if you're in Calgary)</li>
   </ul>
 
   <h3>5. Collaborate</h3>
@@ -118,16 +124,16 @@ title: Support Berry House
 
   <h3>7. Feedback &amp; Engagement</h3>
   <ul class="space-y-2">
-    <li><i class="fa-solid fa-comment fa-fw" aria-hidden="true"></i> Comment on blog posts and share your thoughts</li>
-    <li><i class="fa-solid fa-envelope fa-fw" aria-hidden="true"></i> <a href="mailto:{{ site.email }}">Email us</a> with feedback, accessibility notes, or ideas</li>
-    <li><i class="fa-solid fa-bullseye fa-fw" aria-hidden="true"></i> Suggest ideas for future content</li>
+    <li>{{ icon('comment') }} Comment on blog posts and share your thoughts</li>
+    <li>{{ icon('envelope') }} <a href="mailto:{{ site.email }}">Email us</a> with feedback, accessibility notes, or ideas</li>
+    <li>{{ icon('bullseye') }} Suggest ideas for future content</li>
   </ul>
 
   <h3>8. Stay Connected</h3>
   <ul class="space-y-2">
-    <li><i class="fa-solid fa-rss fa-fw" aria-hidden="true"></i> Subscribe via <a href="/feed.xml">RSS</a> to the blog</li>
-    <li><i class="fa-solid fa-envelope-open-text fa-fw" aria-hidden="true"></i> Join the newsletter and share it with a friend</li>
-    <li><i class="fa-solid fa-users fa-fw" aria-hidden="true"></i> Follow us on social platforms</li>
+    <li>{{ icon('rss') }} Subscribe via <a href="/feed.xml">RSS</a> to the blog</li>
+    <li>{{ icon('envelope-open-text') }} Join the newsletter and share it with a friend</li>
+    <li>{{ icon('users') }} Follow us on social platforms</li>
   </ul>
 
   <h2>Why Support Matters</h2>
@@ -145,6 +151,6 @@ title: Support Berry House
   <hr>
 
   <p class="text-sm text-gray-600 dark:text-gray-400 mt-8">
-    Every contribution, monetary or otherwise, helps us sustain accessible community work and open‑source projects. Thank you for support, no matter what it looks like. <i class="fa-solid fa-hands-praying" aria-hidden="true"></i>
+    Every contribution, monetary or otherwise, helps us sustain accessible community work and open‑source projects. Thank you for support, no matter what it looks like. {{ icon('hands-praying') }}
   </p>
 </div>

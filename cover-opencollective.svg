@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2736 650" role="img" aria-label="Berry House cover">
+  <!-- paper background -->
+  <rect width="2736" height="650" fill="#F8F8F8"/>
+
+  <!-- editorial rules, top and bottom -->
+  <line x1="170" y1="88" x2="2566" y2="88" stroke="#0f1115" stroke-width="3"/>
+  <line x1="170" y1="100" x2="2566" y2="100" stroke="#0f1115" stroke-width="1"/>
+  <line x1="170" y1="562" x2="2566" y2="562" stroke="#0f1115" stroke-width="1"/>
+  <line x1="170" y1="574" x2="2566" y2="574" stroke="#0f1115" stroke-width="3"/>
+
+  <!-- giant asterisk ornament, left -->
+  <text x="420" y="500" text-anchor="middle" font-family="Georgia, Times New Roman, serif"
+        font-size="560" font-weight="700" fill="#E85D70" transform="rotate(-8 420 330)">*</text>
+
+  <!-- eyebrow -->
+  <text x="2566" y="215" text-anchor="end" font-family="Public Sans, Helvetica Neue, Arial, sans-serif" font-size="36"
+        font-weight="600" letter-spacing="9" fill="#4F8F73">OPEN SOURCE · INDIEWEB · COMMUNITY</text>
+
+  <!-- wordmark -->
+  <text x="2566" y="390" text-anchor="end" font-family="Young Serif, Georgia, Times New Roman, serif" font-size="175"
+        font-weight="700" fill="#0f1115">Berry House</text>
+
+  <!-- hand-drawn squiggle underline -->
+  <path d="M1410,442 C1500,427 1590,452 1680,439 C1770,426 1860,451 1950,438 C2040,425 2130,449 2220,437 C2310,425 2380,449 2450,437 C2490,430 2530,443 2560,435"
+        fill="none" stroke="#E85D70" stroke-width="10" stroke-linecap="round"/>
+
+  <!-- tagline -->
+  <text x="2566" y="510" text-anchor="end" font-family="Public Sans, Helvetica Neue, Arial, sans-serif" font-size="44"
+        fill="#3a3f47">Fast, accessible JAMstack websites &amp; thoughtful writing.</text>
+
+  <!-- footer line -->
+  <text x="170" y="625" font-family="Public Sans, Helvetica Neue, Arial, sans-serif" font-size="30"
+        letter-spacing="3" fill="#6b7078">CALGARY, AB</text>
+  <text x="2566" y="625" text-anchor="end" font-family="Public Sans, Helvetica Neue, Arial, sans-serif"
+        font-size="30" letter-spacing="3" fill="#6b7078">berryhouse.ca · hi@berryhouse.ca</text>
+</svg>
