@@ -1,44 +1,56 @@
 {
-  "name": "jamstack-blog-template",
-  "version": "0.1.0",
+  "name": "berryhouse-website",
+  "version": "1.0.0",
   "private": true,
-  "description": "JAMstack Blog Template: Eleventy + Tailwind with IndieWeb features",
+  "description": "Production Berry House agency website built with Eleventy and Tailwind CSS",
   "scripts": {
-    "dev": "run-p dev:*",
+    "dev": "concurrently \"npm run dev:css\" \"npm run dev:11ty\"",
     "dev:css": "tailwindcss -i src/assets/css/tailwind.css -o src/assets/css/build.css --watch",
-    "dev:11ty": "eleventy --serve --port=8080",
-    "build": "npm run build:icons && npm run build:assets && npm run build:css && eleventy",
+    "dev:11ty": "npm run dev:images && eleventy --serve --port=8080",
+    "build": "npm run clean && npm run build:css && eleventy && npm run build:images",
     "build:icons": "node scripts/generate-icons.js",
-    "build:assets": "node scripts/fetch-assets.js",
     "build:css": "tailwindcss -i src/assets/css/tailwind.css -o src/assets/css/build.css --minify",
-    "clean": "rimraf _site",
-    "test": "npm run test:build && npm run test:e2e",
+    "clean": "node -e \"fs.rmSync('_site',{recursive:true,force:true})\"",
+    "test": "npm run build && npm run test:build && npm run test:e2e",
     "test:build": "node tests/build-test.js",
     "test:e2e": "playwright test",
     "test:install": "npx playwright install",
-    "shots:portfolio": "BASE_URL=http://localhost:8080 node scripts/screenshot-portfolio.js",
     "shots:portfolio:live": "node scripts/screenshot-portfolio-live.js",
-    "shots:showcase": "node scripts/screenshot-showcase.js"
+    "shots:showcase": "node scripts/screenshot-showcase.js",
+    "build:images": "node scripts/optimize-responsive-images.js",
+    "dev:images": "node scripts/optimize-responsive-images.js"
   },
   "devDependencies": {
-    "@11ty/eleventy": "^3.0.0",
-    "@playwright/test": "^1.54.2",
-    "autoprefixer": "^10.4.20",
-    "flexsearch": "^0.7.43",
-    "luxon": "^3.5.0",
-    "npm-run-all": "^4.1.5",
-    "postcss": "^8.4.47",
-    "rimraf": "^5.0.10",
-    "sharp": "^0.34.3",
-    "tailwindcss": "^3.4.13"
+    "@11ty/eleventy": "3.2.0",
+    "@axe-core/playwright": "4.14.1",
+    "@fontsource/public-sans": "5.3.1",
+    "@fontsource/young-serif": "5.3.1",
+    "@fortawesome/fontawesome-free": "7.3.1",
+    "@highlightjs/cdn-assets": "11.13.0",
+    "@playwright/test": "1.66.1",
+    "autoprefixer": "10.7.1",
+    "axe-core": "4.14.1",
+    "concurrently": "10.1.0",
+    "cssnano": "10.2.0",
+    "fast-xml-parser": "5.12.1",
+    "flexsearch": "0.8.212",
+    "postcss": "8.5.35",
+    "sharp": "0.35.6",
+    "tailwindcss": "3.4.19"
   },
   "engines": {
-    "node": ">=18"
+    "node": "^24.0.0 || ^26.0.0"
   },
   "dependencies": {
-    "gray-matter": "^4.0.3",
-    "markdown-it": "^14.1.0",
-    "markdown-it-anchor": "^9.2.0",
-    "js-yaml": "^4.1.0"
+    "gray-matter": "4.0.3",
+    "js-yaml": "5.6.1"
+  },
+  "license": "AGPL-3.0-or-later",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Berry-House-YYC/berryhouse.git"
+  },
+  "overrides": {
+    "markdown-it": "14.3.3"
   }
 }
