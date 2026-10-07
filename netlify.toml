@@ -3,15 +3,15 @@
   publish = "_site"
 
 [build.environment]
-  NODE_VERSION = "20"
-
-[[redirects]]
-  from = "/admin"
-  to = "/admin/index.html"
-  status = 200
+  NODE_VERSION = "24"
 
 [[redirects]]
   from = "/donate"
+  to = "/support/"
+  status = 301
+
+[[redirects]]
+  from = "/donate/*"
   to = "/support/"
   status = 301
 
@@ -50,9 +50,11 @@
   for = "/*"
   [headers.values]
     X-Frame-Options = "DENY"
-    X-XSS-Protection = "1; mode=block"
+    X-XSS-Protection = "0"
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+    Content-Security-Policy = "default-src 'self'; script-src 'self' https://plausible.io; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https:; connect-src 'self' https://plausible.io https://webmention.io; media-src 'self' https:; object-src 'none'; frame-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self' https://brennanbrown.substack.com; manifest-src 'self'; worker-src 'self'; upgrade-insecure-requests"
 
 [[headers]]
   for = "/feed.xml"
