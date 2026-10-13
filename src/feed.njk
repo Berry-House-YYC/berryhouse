@@ -7,14 +7,14 @@ templateEngine: njk
 <feed xmlns="http://www.w3.org/2005/Atom">
   <title>{{ site.name }}</title>
   <subtitle>{{ site.description }}</subtitle>
-  <link href="{{ site.url }}feed.xml" rel="self"/>
-  <link href="{{ site.url }}"/>
+  <link href="{{ '/feed.xml' | absoluteUrl(site.url) }}" rel="self"/>
+  <link href="{{ '/' | absoluteUrl(site.url) }}"/>
   {% if collections.posts and (collections.posts | length) %}
   <updated>{{ collections.posts[0].date | htmlDateString }}T00:00:00Z</updated>
   {% else %}
   <updated>{{ '1970-01-01' }}</updated>
   {% endif %}
-  <id>{{ site.url }}</id>
+  <id>{{ '/' | absoluteUrl(site.url) }}</id>
   <author>
     <name>{{ site.author }}</name>
   </author>
@@ -22,10 +22,10 @@ templateEngine: njk
   {% for post in collections.posts | head(20) %}
   <entry>
     <title>{{ post.data.title }}</title>
-    <link href="{{ site.url }}{{ post.url | replace(r/^\//, '') }}"/>
+    <link href="{{ post.url | absoluteUrl(site.url) }}"/>
     <updated>{{ post.date | htmlDateString }}T00:00:00Z</updated>
-    <id>{{ site.url }}{{ post.url | replace(r/^\//, '') }}</id>
-    <content type="html">{{ post.templateContent | safe }}</content>
+    <id>{{ post.url | absoluteUrl(site.url) }}</id>
+    <content type="html">{{ post.templateContent | htmlAbsoluteUrls(site.url) | escape }}</content>
     {% if post.data.description %}
     <summary>{{ post.data.description }}</summary>
     {% endif %}
