@@ -5,11 +5,11 @@ eleventyExcludeFromCollections: true
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   {%- for page in collections.all %}
-  {%- if not page.data.excludeFromSitemap and page.url %}
+  {%- if not page.data.excludeFromSitemap and page.data.robots != 'noindex' and page.url %}
   <url>
-    <loc>{{ site.url }}{{ page.url | url }}</loc>
-    {%- if page.date %}
-    <lastmod>{{ page.date | htmlDateString }}</lastmod>
+    <loc>{{ (page.url | url) | absoluteUrl(site.url) }}</loc>
+    {%- if page.data.date %}
+    <lastmod>{{ page.data.date | htmlDateString }}</lastmod>
     {%- endif %}
     <changefreq>{% if page.url == '/' %}daily{% elif '/blog/' in page.url %}monthly{% else %}weekly{% endif %}</changefreq>
     <priority>{% if page.url == '/' %}1.0{% elif '/blog/' in page.url or '/portfolio/' in page.url %}0.8{% else %}0.6{% endif %}</priority>
