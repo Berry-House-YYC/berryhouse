@@ -1,22 +1,23 @@
 {
   "name": "🍓 Berry House",
-  "description": "Hi. We're here to help you create and share meaningful work and art with the world. Whether you're looking to amplify your writing or build an independent website, we're here to help.",
-  "url": "https://berryhouse.ca/",
+  "shortName": "Berry House",
+  "description": "Hi. We're here to help you create and share meaningful work and art, whether you're amplifying your writing or building an independent website.",
+  "url": "https://berryhouse.ca",
   "author": "Brennan Kenneth Brown",
   "email": "hi@berryhouse.ca",
   "social": {
     "github": "brennanbrown",
-    "mastodon": "",
+    "mastodon": "https://social.lol/@brennan",
     "twitter": "",
     "linkedin": "https://www.linkedin.com/company/berryhouse-agency"
   },
   "repo": {
-    "url": "https://github.com/brennanbrown/berryhouse",
+    "url": "https://github.com/Berry-House-YYC/berryhouse",
     "branch": "main"
   },
   "bio": {
-    "short": "Queer Métis JAMstack developer, writer, and advocate for a human-centric web.",
-    "long": "I'm Brennan Kenneth Brown, a Queer Métis English Honours graduate, writer, and JAMstack open-source web developer. I'm building an online writing career while returning to web development and blog theme creation. My work—both writing and development—is intended to be useful, accessible, and beneficial to others, focusing on building connections and expanding networks. This is my corner of the internet where I share ideas, experiences, and discoveries, championing digital autonomy, creativity, and meaningfulness online."
+    "short": "Queer Red River Métis JAMstack developer, writer, and advocate for a human-centric web.",
+    "long": "I'm Brennan Kenneth Brown, a Queer Red River Métis English Honours graduate, writer, and JAMstack open-source web developer. I'm building an online writing career while returning to web development and blog theme creation. My work—both writing and development—is intended to be useful, accessible, and beneficial to others, focusing on building connections and expanding networks. This is my corner of the internet where I share ideas, experiences, and discoveries, championing digital autonomy, creativity, and meaningfulness online."
   },
   "location": "Calgary, Alberta, Canada",
   "timezone": "America/Edmonton",
@@ -42,12 +43,7 @@
   },
   "webmentions": {
     "enabled": true,
-    "domain": "berryhouse.ca",
-    "token": "5PH8DhJdG1q-ZMtj2uOg_g",
-    "feeds": {
-      "microformats": "https://webmention.io/api/mentions.html?token=5PH8DhJdG1q-ZMtj2uOg_g",
-      "atom": "https://webmention.io/api/mentions.atom?token=5PH8DhJdG1q-ZMtj2uOg_g"
-    }
+    "domain": "berryhouse.ca"
   },
   "webring": {
     "enabled": false,
@@ -56,24 +52,72 @@
   "lighthouse": {
     "enabled": false,
     "url": "https://pagespeed.web.dev/"
-  }, 
+  },
   "indieweb": {
     "h_card": true,
     "rel_me": true,
     "microformats": true
   },
   "sections": {
-    "notes": { "enabled": false, "title": "Digital Garden", "path": "/garden/" },
-    "journal": { "enabled": false, "title": "Journal", "path": "/journal/" },
-    "poetry": { "enabled": false, "title": "Poetry", "path": "/poetry/" },
-    "portfolio": { "enabled": true, "title": "Portfolio", "path": "/portfolio/" },
-    "projects": { "enabled": false, "title": "Projects", "path": "/projects/" },
-    "resume": { "enabled": true, "title": "Résumé", "path": "/resume/" },
-    "type": { "enabled": false, "title": "Type", "path": "/type/" },
-    "links": { "enabled": true, "title": "Links", "path": "/links/" },
-    "bookshelf": { "enabled": true, "title": "Bookshelf", "path": "/bookshelf/" },
-    "services": { "enabled": true, "title": "Services", "path": "/services/" },
-    "education": { "enabled": true, "title": "Education Hub", "path": "/education/" },
-    "showcase": { "enabled": true, "title": "Community Showcase", "path": "/showcase/" }
+    "notes": {
+      "enabled": false,
+      "title": "Digital Garden",
+      "path": "/garden/"
+    },
+    "journal": {
+      "enabled": false,
+      "title": "Journal",
+      "path": "/journal/"
+    },
+    "poetry": {
+      "enabled": false,
+      "title": "Poetry",
+      "path": "/poetry/"
+    },
+    "portfolio": {
+      "enabled": true,
+      "title": "Portfolio",
+      "path": "/portfolio/"
+    },
+    "projects": {
+      "enabled": false,
+      "title": "Projects",
+      "path": "/projects/"
+    },
+    "resume": {
+      "enabled": true,
+      "title": "Résumé",
+      "path": "/resume/"
+    },
+    "type": {
+      "enabled": false,
+      "title": "Type",
+      "path": "/type/"
+    },
+    "links": {
+      "enabled": true,
+      "title": "Links",
+      "path": "/links/"
+    },
+    "bookshelf": {
+      "enabled": true,
+      "title": "Bookshelf",
+      "path": "/bookshelf/"
+    },
+    "services": {
+      "enabled": true,
+      "title": "Services",
+      "path": "/services/"
+    },
+    "education": {
+      "enabled": true,
+      "title": "Education Hub",
+      "path": "/education/"
+    },
+    "showcase": {
+      "enabled": true,
+      "title": "Community Showcase",
+      "path": "/showcase/"
+    }
   }
 }

@@ -10,7 +10,7 @@ To enable, uncomment one of the sections below and configure in site.json
 {% if site.analytics and site.analytics.enabled %}
   {% if site.analytics.provider == 'plausible' %}
     <!-- Plausible Analytics -->
-    <script defer data-domain="{{ site.analytics.domain or (site.url | replace('https://', '') | replace('http://', '')) }}" src="https://plausible.io/js/script.js"></script>
+    <script defer data-domain="{{ site.analytics.domain or (site.url | trimTrailingSlash | replace('https://', '') | replace('http://', '')) }}" src="https://plausible.io/js/script.js"></script>
   {% elif site.analytics.provider == 'fathom' %}
     <!-- Fathom Analytics -->
     <script src="https://cdn.usefathom.com/script.js" data-site="{{ site.analytics.siteId }}" defer></script>
