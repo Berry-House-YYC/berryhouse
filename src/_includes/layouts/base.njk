@@ -3,42 +3,59 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  {% if title %}
-  <title>{{ title }} — {{ site.name }}</title>
+  {% set pageTitle = title %}
+  {% set pageDescription = description or site.description %}
+  {% if page.inputPath == './src/blog.njk' and pagination and pagination.pageNumber > 0 %}
+    {% set pageTitle = title ~ ' — Page ' ~ (pagination.pageNumber + 1) %}
+    {% set pageDescription = pageDescription ~ ' Page ' ~ (pagination.pageNumber + 1) ~ ' of the Berry House blog archive.' %}
+  {% endif %}
+  {% if pageTitle == site.shortName or pageTitle.startsWith(site.shortName ~ " —") %}
+  <title>{{ pageTitle }}</title>
+  {% elif pageTitle %}
+  <title>{{ pageTitle }} — {{ site.name }}</title>
   {% else %}
   <title>{{ site.name }}</title>
   {% endif %}
-  <meta name="description" content="{{ description or site.description }}" />
+  <meta name="description" content="{{ pageDescription }}" />
   <meta name="generator" content="Eleventy" />
+  {% if robots %}<meta name="robots" content="{{ robots }}" />{% endif %}
+  {% set currentPath = page.url or '/' %}
+  {% set homeUrl = '/' | absoluteUrl(site.url) %}
+  {% set currentUrl = currentPath | absoluteUrl(site.url) %}
+  {% set isPostLike = currentPath | isPostLikeUrl %}
   {# Canonical URL #}
   {% if site.url %}
-  <link rel="canonical" href="{{ site.url }}{{ page.url or '/' }}" />
+  <link rel="canonical" href="{{ currentUrl }}" />
   {% endif %}
 
   {# Open Graph (Facebook, LinkedIn, etc.) #}
-  {% set ogTitle = title or site.name %}
-  {% set ogDescription = description or site.description %}
-  {% set ogUrl = (site.url and (site.url + (page.url or '/'))) or '' %}
-  {# Resolve image: allow per-page front matter `image` or default to /screenshot.png #}
-  {% set rawImage = image or '/screenshot.png' %}
+  {% set ogTitle = pageTitle or site.name %}
+  {% set ogDescription = pageDescription %}
+  {% set ogUrl = currentUrl %}
+  {# Resolve image: allow per-page front matter `image` or `featuredImage`, or default to the generated social image #}
+  {% set rawImage = image or featuredImage or '/assets/og-default.png' %}
   {% if site.url %}
-    {% if rawImage | slice(0,4) == 'http' %}
+    {% if rawImage.startsWith('http://') or rawImage.startsWith('https://') %}
       {% set ogImage = rawImage %}
-    {% elseif rawImage | slice(0,1) == '/' %}
-      {% set ogImage = site.url + rawImage %}
     {% else %}
-      {% set ogImage = site.url + '/' + rawImage %}
+      {% set ogImage = rawImage | absoluteUrl(site.url) %}
     {% endif %}
   {% else %}
     {% set ogImage = rawImage %}
   {% endif %}
-  <meta property="og:type" content="website" />
+  <meta property="og:type" content="{% if isPostLike %}article{% else %}website{% endif %}" />
   <meta property="og:site_name" content="{{ site.name }}" />
   {% if ogUrl %}<meta property="og:url" content="{{ ogUrl }}" />{% endif %}
   <meta property="og:title" content="{{ ogTitle }}" />
   <meta property="og:description" content="{{ ogDescription }}" />
+  {% set ogImageAlt = featuredImageAlt or (site.name + ' preview') %}
   <meta property="og:image" content="{{ ogImage }}" />
-  <meta property="og:image:alt" content="{{ site.name }} preview" />
+  <meta property="og:image:alt" content="{{ ogImageAlt }}" />
+  {% set ogImageDimensions = rawImage | imageDimensions %}
+  {% if ogImageDimensions %}
+  <meta property="og:image:width" content="{{ ogImageDimensions.width }}" />
+  <meta property="og:image:height" content="{{ ogImageDimensions.height }}" />
+  {% endif %}
 
   {# Twitter Card #}
   <meta name="twitter:card" content="summary_large_image" />
@@ -49,16 +66,12 @@
   <meta name="twitter:title" content="{{ ogTitle }}" />
   <meta name="twitter:description" content="{{ ogDescription }}" />
   <meta name="twitter:image" content="{{ ogImage }}" />
-  <meta name="twitter:image:alt" content="{{ site.name }} preview" />
-  <link rel="webmention" href="https://webmention.io/{{ site.url | replace('https://', '') | replace('http://', '') }}/webmention" />
-  <link rel="pingback" href="https://webmention.io/{{ site.url | replace('https://', '') | replace('http://', '') }}/xmlrpc" />
+  <meta name="twitter:image:alt" content="{{ ogImageAlt }}" />
+  <link rel="webmention" href="https://webmention.io/{{ site.url | trimTrailingSlash | replace('https://', '') | replace('http://', '') }}/webmention" />
+  <script src="/assets/js/early-preferences.js"></script>
+  <link rel="preload" href="/assets/fonts/public-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/fonts/young-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/assets/css/build.css" />
-  <!-- Google Fonts: Young Serif for headers, Public Sans for body -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,600&family=Young+Serif&display=swap" rel="stylesheet">
-  <!-- Font Awesome (Free) -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
   <link rel="alternate" type="application/atom+xml" title="{{ site.name }} Feed" href="/feed.xml" />
   {# Favicon and theme color #}
   <link rel="icon" href="/assets/favicon.ico" type="image/x-icon">
@@ -69,123 +82,71 @@
   <link rel="apple-touch-icon-precomposed" sizes="180x180" href="/assets/apple-touch-icon-precomposed.png">
   <meta name="theme-color" content="#ef4444" />
   <link rel="manifest" href="/manifest.webmanifest">
-  {# Syntax highlighting via Highlight.js CDN - vivid color scheme #}
-  <link id="hljs-light" rel="stylesheet" href="https://unpkg.com/@highlightjs/cdn-assets@11.9.0/styles/tokyo-night-light.min.css">
-  <link id="hljs-dark" rel="stylesheet" href="https://unpkg.com/@highlightjs/cdn-assets@11.9.0/styles/tokyo-night-dark.min.css" disabled>
-  <script src="https://unpkg.com/@highlightjs/cdn-assets@11.9.0/highlight.min.js" defer></script>
-  <script defer>
-    document.addEventListener('DOMContentLoaded', function () {
-      const html = document.documentElement;
-      const light = document.getElementById('hljs-light');
-      const dark = document.getElementById('hljs-dark');
-      function applyTheme() {
-        const isDark = html.classList.contains('dark');
-        if (light && dark) {
-          light.disabled = !!isDark;
-          dark.disabled = !isDark;
-        }
-      }
-      // Initial apply
-      applyTheme();
-      // Observe class changes on <html> to react to dark-mode toggle
-      const observer = new MutationObserver(applyTheme);
-      observer.observe(html, { attributes: true, attributeFilter: ['class'] });
-      // Highlight code blocks
-      document.querySelectorAll('pre code').forEach((el) => {
-        if (window.hljs && typeof window.hljs.highlightElement === 'function') {
-          window.hljs.highlightElement(el);
-        }
-      });
-    });
-  </script>
-  <style>
-    .contrast { filter: contrast(1.2) saturate(1.1); }
-    .reduce-motion * { 
-      transition: none !important; 
-      animation: none !important;
-      animation-duration: 0.01ms !important;
-      animation-iteration-count: 1 !important;
-    }
-    /* Disable hover effects when reduce-motion is active */
-    .reduce-motion .hover-lift:hover {
-      transform: none !important;
-      box-shadow: none !important;
-    }
-    /* Fix visibility for animated elements when reduce-motion is active */
-    .reduce-motion .fade-in,
-    .reduce-motion .stagger-1,
-    .reduce-motion .stagger-2,
-    .reduce-motion .stagger-3,
-    .reduce-motion .stagger-4 {
-      opacity: 1 !important;
-      transform: none !important;
-    }
-  </style>
+  {# Syntax highlighting is self-hosted and loaded only for pages with code blocks #}
+  {% set needsHighlight = content | hasCodeBlocks %}
+  {% if needsHighlight %}
+  <link id="hljs-light" rel="stylesheet" href="/assets/vendor/highlight/styles/tokyo-night-light.min.css">
+  <link id="hljs-dark" rel="stylesheet" href="/assets/vendor/highlight/styles/tokyo-night-dark.min.css" disabled>
+  <script src="/assets/vendor/highlight/highlight.min.js" defer></script>
+  <script src="/assets/js/highlight-init.js" defer></script>
+  {% endif %}
   {% include "partials/analytics.njk" %}
 
   {# SEO: Structured Data (JSON-LD) #}
   {% if site.url %}
+  {% set sameAs = [] %}
+  {% if site.social and site.social.github %}
+    {% set sameAs = sameAs.concat(['https://github.com/' + site.social.github]) %}
+  {% endif %}
+  {% if site.social and site.social.mastodon %}
+    {% set sameAs = sameAs.concat([site.social.mastodon]) %}
+  {% endif %}
+  {% if site.social and site.social.twitter %}
+    {% set sameAs = sameAs.concat(['https://twitter.com/' + (site.social.twitter | replace('@',''))]) %}
+  {% endif %}
+  {% if site.social and site.social.linkedin %}
+    {% set sameAs = sameAs.concat([site.social.linkedin]) %}
+  {% endif %}
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@graph": [
       {
         "@type": "WebSite",
-        "url": "{{ site.url }}",
-        "name": "{{ site.name }}",
-        "description": "{{ site.description }}"
+        "url": {{ homeUrl | json | safe }},
+        "name": {{ site.name | json | safe }},
+        "description": {{ site.description | json | safe }}
       },
       {
         "@type": "Organization",
-        "name": "{{ site.author }}",
-        "url": "{{ site.url }}",
-        "sameAs": [
-          {% set sameAs = [] %}
-          {% if site.social and site.social.github %}
-            {% set sameAs = sameAs.concat(['https://github.com/' + site.social.github]) %}
-          {% endif %}
-          {% if site.social and site.social.twitter %}
-            {% set sameAs = sameAs.concat(['https://twitter.com/' + (site.social.twitter | replace('@',''))]) %}
-          {% endif %}
-          {% if site.social and site.social.linkedin %}
-            {% set sameAs = sameAs.concat([site.social.linkedin]) %}
-          {% endif %}
-          {% for link in sameAs %}
-            "{{ link }}"{% if not loop.last %},{% endif %}
-          {% endfor %}
-        ]
+        "name": {{ site.name | json | safe }},
+        "url": {{ homeUrl | json | safe }},
+        "sameAs": {{ sameAs | json | safe }}
       }
     ]
   }
   </script>
 
-  {# Breadcrumbs: Home > Current #}
-  {% set isHome = (page.url or '/') == '/' %}
+  {# BreadcrumbList mirrors the visible content-section hierarchy #}
+  {% set breadcrumbs = currentPath | breadcrumbTrail(title or site.name, site.url) %}
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     "itemListElement": [
+      {% for crumb in breadcrumbs %}
       {
         "@type": "ListItem",
-        "position": 1,
-        "name": "Home",
-        "item": "{{ site.url }}"
-      }{% if not isHome %},
-      {
-        "@type": "ListItem",
-        "position": 2,
-        "name": "{{ title or site.name }}",
-        "item": "{{ site.url }}{{ page.url or '/' }}"
-      }
-      {% endif %}
+        "position": {{ loop.index }},
+        "name": {{ crumb.name | json | safe }},
+        "item": {{ crumb.item | json | safe }}
+      }{% if not loop.last %},{% endif %}
+      {% endfor %}
     ]
   }
   </script>
 
   {# BlogPosting for content pages (#blog, #notes, #poetry, #journal) #}
-  {% set url = page.url or '/' %}
-  {% set isPostLike = (url | slice(0,6) == '/blog/' ) or (url | slice(0,7) == '/notes/' ) or (url | slice(0,8) == '/poetry/' ) or (url | slice(0,9) == '/journal/' ) %}
   {% if isPostLike %}
   <script type="application/ld+json">
   {
@@ -193,21 +154,21 @@
     "@type": "BlogPosting",
     "mainEntityOfPage": {
       "@type": "WebPage",
-      "@id": "{{ (site.url and (site.url + (page.url or '/'))) or '' }}"
+      "@id": {{ currentUrl | json | safe }}
     },
-    "headline": "{{ title or site.name }}",
-    {% if ogImage %}"image": ["{{ ogImage }}"],{% endif %}
-    "datePublished": "{{ page.date | htmlDateString }}",
-    "dateModified": "{{ page.date | htmlDateString }}",
+    "headline": {{ (title or site.name) | json | safe }},
+    {% if ogImage %}"image": {{ [ogImage] | json | safe }},{% endif %}
+    "datePublished": {{ (page.date | htmlDateString) | json | safe }},
+    "dateModified": {{ (page.date | htmlDateString) | json | safe }},
     "author": {
       "@type": "Person",
-      "name": "{{ author or site.author }}"
+      "name": {{ (author or site.author) | json | safe }}
     },
     "publisher": {
       "@type": "Organization",
-      "name": "{{ site.name }}"
+      "name": {{ site.name | json | safe }}
     },
-    "description": "{{ description or site.description }}"
+    "description": {{ (description or site.description) | json | safe }}
   }
   </script>
   {% endif %}
@@ -217,40 +178,39 @@
   <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 bg-white dark:bg-gray-900 border px-3 py-2 rounded">Skip to content</a>
   <div id="progress-bar" aria-hidden="true"></div>
   <header class="bg-[var(--surface)] border-b border-gray-200 dark:border-gray-700">
-    <div class="mx-auto px-4 py-3 flex items-center gap-3 lg:max-w-6xl 2xl:max-w-7xl">
+    <div class="mx-auto px-4 py-3 flex flex-wrap items-center gap-3 lg:max-w-6xl 2xl:max-w-7xl">
       <button id="hamburger" class="md:hidden p-2 rounded border border-gray-300 dark:border-gray-600" aria-label="Toggle menu" aria-controls="primary-nav" aria-expanded="false">
-        <span class="bar-1 block w-5 h-0.5 bg-gray-700 dark:bg-gray-200 mb-1 transition-transform"></span>
-        <span class="bar-2 block w-5 h-0.5 bg-gray-700 dark:bg-gray-200 mb-1 transition-opacity"></span>
-        <span class="bar-3 block w-5 h-0.5 bg-gray-700 dark:bg-gray-200 transition-transform"></span>
+        <span aria-hidden="true" class="bar-1 block w-5 h-0.5 bg-gray-700 dark:bg-gray-200 mb-1 transition-transform"></span>
+        <span aria-hidden="true" class="bar-2 block w-5 h-0.5 bg-gray-700 dark:bg-gray-200 mb-1 transition-opacity"></span>
+        <span aria-hidden="true" class="bar-3 block w-5 h-0.5 bg-gray-700 dark:bg-gray-200 transition-transform"></span>
       </button>
-      <a class="text-lg font-semibold no-underline decoration-transparent hover:decoration-transparent" href="/">{{ site.name }}</a>
-      <form class="ml-auto block" role="search" aria-label="Site" action="/search/" method="get">
-        <label class="sr-only" for="q">Search</label>
-        <input id="q" name="q" type="search" placeholder="Search…" class="px-3 py-2 border rounded w-24 sm:w-40 md:w-48 lg:w-64" />
-      </form>
-      <div class="flex items-center gap-2 ml-2">
+      <a data-site-logo class="text-lg font-semibold font-display no-underline decoration-transparent hover:decoration-transparent" href="/">{{ site.name }}</a>
+      <div class="flex items-center gap-2 ml-auto">
         <button id="dark-toggle" class="px-2 py-1 text-sm border rounded" aria-pressed="false" aria-label="Toggle dark mode">🌙</button>
         <div class="relative">
-          <button id="a11y-toggle" class="px-2 py-1 text-sm border rounded" aria-expanded="false" aria-controls="a11y-menu">A11y</button>
-          <div id="a11y-menu" class="absolute right-0 mt-1 bg-[var(--surface)] border rounded p-2 text-sm space-x-2 whitespace-nowrap hidden">
-            <button id="font-dec" class="px-2 py-1 border rounded">A-</button>
-            <button id="font-inc" class="px-2 py-1 border rounded">A+</button>
-            <button id="contrast-toggle" class="px-2 py-1 border rounded">Contrast</button>
-            <button id="motion-toggle" class="px-2 py-1 border rounded">Reduce motion</button>
+          <button id="a11y-toggle" class="px-2 py-1 text-sm border rounded" aria-expanded="false" aria-controls="a11y-menu" aria-label="A11y: accessibility options">A11y</button>
+          <div id="a11y-menu" class="absolute right-0 z-50 mt-1 hidden flex w-64 max-w-[calc(100vw-1rem)] flex-wrap gap-2 bg-[var(--surface)] border rounded p-2 text-sm shadow-lg">
+            <button id="font-dec" class="px-2 py-1 border rounded" aria-label="Decrease font size">A-</button>
+            <button id="font-inc" class="px-2 py-1 border rounded" aria-label="Increase font size">A+</button>
+            <button id="contrast-toggle" class="px-2 py-1 border rounded" aria-pressed="false">Contrast</button>
             <button id="font-toggle" type="button" aria-pressed="false" class="px-2 py-1 border rounded">System Fonts</button>
           </div>
         </div>
       </div>
+      <form class="block w-full sm:ml-2 sm:w-auto" role="search" aria-label="Site" action="/search/" method="get">
+        <label class="sr-only" for="q">Search</label>
+        <input id="q" name="q" type="search" placeholder="Search…" autocomplete="off" aria-controls="search-results" class="px-3 py-2 border rounded w-full sm:w-40 md:w-48 lg:w-64" />
+      </form>
     </div>
   </header>
 
-  <nav class="bg-[var(--surface)] border-b border-gray-200 dark:border-gray-700">
+  <nav aria-label="Primary" class="bg-[var(--surface)] border-b border-gray-200 dark:border-gray-700">
     <div id="primary-nav" class="mx-auto px-4 py-2 hidden md:block lg:max-w-6xl 2xl:max-w-7xl">
       {% set url = page.url or '/' %}
       {% set navItems = (navigation and navigation.items) or [] %}
       <ul class="flex flex-col md:flex-row text-base md:text-sm space-y-3 md:space-y-0 md:space-x-6">
         {% for item in navItems %}
-          {% set isActive = (item.path == '/' and url == '/') or (item.path != '/' and (url | slice(0, item.path | length) == item.path)) %}
+          {% set isActive = (item.path == '/' and url == '/') or (item.path != '/' and url.startsWith(item.path)) %}
           <li>
             <a href="{{ item.path }}" class="nav-item block py-2 no-underline decoration-transparent hover:decoration-transparent text-red-600 dark:text-red-400 {% if isActive %}font-semibold{% endif %}"
                {% if isActive %}aria-current="page"{% endif %}>{{ item.icon }} {{ item.title }}</a>
@@ -260,7 +220,7 @@
     </div>
   </nav>
 
-  <div class="mx-auto px-4 py-6 lg:max-w-6xl 2xl:max-w-7xl flex-1">
+  <div class="mx-auto w-full max-w-full min-w-0 px-4 py-6 lg:max-w-6xl 2xl:max-w-7xl flex-1">
     <main id="main" tabindex="-1">
       {{ content | safe }}
     </main>
@@ -269,7 +229,7 @@
   <footer class="bg-[var(--surface)] border-t border-gray-200 dark:border-gray-700 mt-12">
     <div class="mx-auto px-4 py-8 lg:max-w-6xl 2xl:max-w-7xl">
       <div class="flex items-center justify-center mb-8">
-        <img src="/assets/logo-footer.png" alt="{{ site.name }} Logo" class="h-16 w-auto" />
+        <img src="/assets/logo-footer.png" alt="{{ site.name }} Logo" class="h-16 w-auto" width="64" height="64" />
       </div>
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-sm">
         <div>
@@ -295,6 +255,8 @@
             <li><a href="/sitemap/" class="hover:text-blue-600">Sitemap</a></li>
             <li><a href="/archive/" class="hover:text-blue-600">Archive</a></li>
             <li><a href="/tags/" class="hover:text-blue-600">Tags</a></li>
+            <li><a href="/accessibility/" class="hover:text-blue-600">Accessibility</a></li>
+            <li><a href="/privacy/" class="hover:text-blue-600">Privacy</a></li>
           </ul>
         </div>
         <div>
@@ -318,7 +280,7 @@
             {% endif %}
             {% if site.social.mastodon %}
             <li>
-              <a href="{{ site.social.mastodon | replace('@', 'https://') | replace('@', '/') }}" target="_blank" rel="me noopener" class="inline-flex items-center gap-2 hover:text-blue-600">
+              <a href="{{ site.social.mastodon }}" target="_blank" rel="me noopener" class="inline-flex items-center gap-2 hover:text-blue-600">
                 {{ icon('mastodon', 'w-4 h-4') }} <span>Mastodon</span>
               </a>
             </li>
@@ -345,19 +307,19 @@
           🏳️‍⚧️ 🏳️‍🌈 🇵🇸 Proudly trans‑affirming, queer‑friendly, anti‑fascist, and pro‑Palestine.
         </p>
         <p>
-          2025 {{ site.name }} •
+          2025–{{ buildYear }} {{ site.name }} •
           <a href="/feed.xml" class="hover:text-blue-600">RSS</a> •
-          Code: <a href="https://opensource.org/license/mit" target="_blank" rel="noopener" class="hover:text-blue-600">MIT</a> •
-          Content: <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener" class="hover:text-blue-600">CC BY-NC-SA 4.0</a>
+          Code: <a href="https://www.gnu.org/licenses/agpl-3.0.en.html" target="_blank" rel="noopener" class="hover:text-blue-600">AGPL-3.0-or-later</a> •
+          Content: <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener" class="hover:text-blue-600">CC BY-NC-SA 4.0</a> •
+          Icons: <a href="https://fontawesome.com/license/free" target="_blank" rel="noopener" class="hover:text-blue-600">Font Awesome Free</a>
         </p>
       </div>
     </div>
   </footer>
 
   <script src="/assets/js/main.js"></script>
-  <script src="/assets/js/flexsearch.min.js"></script>
   <script src="/assets/js/search.js"></script>
-  <script src="/assets/js/webmentions.js"></script>
+  {% if isPostLike %}<script src="/assets/js/webmentions.js"></script>{% endif %}
   <script src="/assets/js/easter-eggs.js"></script>
 </body>
 </html>
