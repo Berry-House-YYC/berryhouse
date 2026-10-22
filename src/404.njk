@@ -1,0 +1,28 @@
+---
+layout: layouts/base.njk
+title: Page not found
+description: The requested Berry House page could not be found.
+robots: noindex
+permalink: /404.html
+eleventyExcludeFromCollections: true
+excludeFromSitemap: true
+---
+<section class="max-w-2xl py-10">
+  <h1 class="text-3xl font-bold mb-4">Page not found</h1>
+  <p class="text-lg text-gray-700 dark:text-gray-300 mb-6">The page you requested does not exist or may have moved.</p>
+
+  <form action="/search/" method="get" role="search" aria-label="Site search" class="mb-8">
+    <label for="not-found-search" class="block text-sm font-medium mb-2">Search the site</label>
+    <div class="flex flex-col sm:flex-row gap-3">
+      <input id="not-found-search" name="q" type="search" class="flex-1 px-4 py-2 border rounded-lg bg-white dark:bg-gray-800" placeholder="Search posts and pages" />
+      <button type="submit" class="px-5 py-2 rounded-lg bg-red-600 text-white hover:bg-red-700 transition-colors">Search</button>
+    </div>
+  </form>
+
+  <nav aria-label="Helpful links" class="flex flex-wrap gap-3">
+    <a href="/" class="btn-outline-red">Home</a>
+    <a href="/blog/" class="btn-outline-red">Blog</a>
+    <a href="/portfolio/" class="btn-outline-red">Portfolio</a>
+    <a href="/sitemap/" class="btn-outline-red">Sitemap</a>
+  </nav>
+</section>
