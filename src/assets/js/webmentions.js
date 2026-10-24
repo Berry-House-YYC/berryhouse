@@ -4,15 +4,17 @@
     const webmentionsContainer = document.getElementById('webmentions-list');
     if (!webmentionsContainer) return;
 
-    const currentUrl = window.location.href;
-    const domain = window.location.hostname;
-    
+    const canonical = document.querySelector('link[rel="canonical"]');
+    const currentUrl = canonical?.href || (window.location.origin + window.location.pathname);
+    document.getElementById('webmentions-loading')?.classList.remove('hidden');
+
     try {
       // Fetch webmentions from webmention.io
       const response = await fetch(`https://webmention.io/api/mentions.jf2?target=${encodeURIComponent(currentUrl)}&per-page=50`);
+      if (!response.ok) throw new Error(`webmention.io returned ${response.status}`);
       const data = await response.json();
-      
-      if (data.children && data.children.length > 0) {
+
+      if (Array.isArray(data.children) && data.children.length > 0) {
         displayWebmentions(data.children, webmentionsContainer);
       } else {
         showEmptyState(webmentionsContainer);
@@ -30,82 +32,176 @@
     const bookmarks = mentions.filter(m => m['wm-property'] === 'bookmark-of');
     const general = mentions.filter(m => m['wm-property'] === 'mention-of');
 
-    let html = '';
+    const fragment = document.createDocumentFragment();
 
     // Show counts
     if (likes.length > 0 || reposts.length > 0 || bookmarks.length > 0) {
-      html += '<div class="flex items-center space-x-4 mb-6 text-sm text-gray-600 dark:text-gray-400">';
-      if (likes.length > 0) html += `<span>❤️ ${likes.length} like${likes.length !== 1 ? 's' : ''}</span>`;
-      if (reposts.length > 0) html += `<span>🔄 ${reposts.length} repost${reposts.length !== 1 ? 's' : ''}</span>`;
-      if (bookmarks.length > 0) html += `<span>🔖 ${bookmarks.length} bookmark${bookmarks.length !== 1 ? 's' : ''}</span>`;
-      html += '</div>';
+      const counts = document.createElement('div');
+      counts.className = 'flex items-center space-x-4 mb-6 text-sm text-gray-600 dark:text-gray-400';
+      if (likes.length > 0) counts.appendChild(textSpan(`❤️ ${likes.length} like${likes.length !== 1 ? 's' : ''}`));
+      if (reposts.length > 0) counts.appendChild(textSpan(`🔄 ${reposts.length} repost${reposts.length !== 1 ? 's' : ''}`));
+      if (bookmarks.length > 0) counts.appendChild(textSpan(`🔖 ${bookmarks.length} bookmark${bookmarks.length !== 1 ? 's' : ''}`));
+      fragment.appendChild(counts);
     }
 
     // Show replies and mentions
     const conversationMentions = [...replies, ...general].sort((a, b) => new Date(a.published) - new Date(b.published));
-    
+
     if (conversationMentions.length > 0) {
-      html += '<div class="space-y-4">';
+      const list = document.createElement('div');
+      list.className = 'space-y-4';
       conversationMentions.forEach(mention => {
-        html += renderMention(mention);
+        list.appendChild(renderMention(mention));
       });
-      html += '</div>';
+      fragment.appendChild(list);
     }
 
-    container.innerHTML = html;
+    container.replaceChildren(fragment);
+  }
+
+  function textSpan(text) {
+    const span = document.createElement('span');
+    span.textContent = text;
+    return span;
+  }
+
+  function safeHttpUrl(value) {
+    if (!value || typeof value !== 'string') return null;
+    try {
+      const url = new URL(value, window.location.origin);
+      return (url.protocol === 'https:' || url.protocol === 'http:') ? url.href : null;
+    } catch {
+      return null;
+    }
+  }
+
+  function htmlToText(html) {
+    if (!html || typeof html !== 'string') return '';
+    const doc = new DOMParser().parseFromString(html, 'text/html');
+    return doc.body.textContent || '';
+  }
+
+  function truncate(text, length) {
+    const normalized = String(text || '').replace(/\s+/g, ' ').trim();
+    return normalized.length > length ? `${normalized.substring(0, length).trimEnd()}…` : normalized;
   }
 
   function renderMention(mention) {
     const author = mention.author || {};
     const content = mention.content || {};
-    const published = mention.published ? new Date(mention.published).toLocaleDateString() : '';
-    
-    return `
-      <article class="border border-gray-200 dark:border-gray-700 rounded-lg p-4">
-        <div class="flex items-start space-x-3">
-          ${author.photo ? 
-            `<img src="${author.photo}" alt="${author.name || 'Anonymous'}" class="w-10 h-10 rounded-full" />` :
-            `<div class="w-10 h-10 rounded-full bg-gray-300 dark:bg-gray-600 flex items-center justify-center">
-               <span class="text-sm font-medium">${(author.name || 'A')[0].toUpperCase()}</span>
-             </div>`
-          }
-          <div class="flex-1 min-w-0">
-            <div class="flex items-center space-x-2 text-sm">
-              <a href="${author.url || '#'}" class="font-medium hover:text-blue-600" target="_blank" rel="noopener">
-                ${author.name || 'Anonymous'}
-              </a>
-              <span class="text-gray-500">
-                ${mention['wm-property'] === 'in-reply-to' ? 'replied' : 'mentioned this'}
-              </span>
-              ${published ? `<time class="text-gray-500">${published}</time>` : ''}
-            </div>
-            ${content.text ? 
-              `<div class="mt-2 text-gray-700 dark:text-gray-300">
-                 ${content.text.length > 280 ? content.text.substring(0, 280) + '...' : content.text}
-               </div>` : ''
-            }
-            <div class="mt-2">
-              <a href="${mention.url}" class="text-sm text-blue-600 hover:text-blue-800" target="_blank" rel="noopener">
-                View original
-              </a>
-            </div>
-          </div>
-        </div>
-      </article>
-    `;
+    const publishedDate = mention.published ? new Date(mention.published) : null;
+    const authorName = author.name || 'Anonymous';
+    const authorUrl = safeHttpUrl(author.url);
+    const authorPhoto = safeHttpUrl(author.photo);
+    const mentionUrl = safeHttpUrl(mention.url);
+
+    const article = document.createElement('article');
+    article.className = 'border border-gray-200 dark:border-gray-700 rounded-lg p-4';
+
+    const row = document.createElement('div');
+    row.className = 'flex items-start space-x-3';
+
+    if (authorPhoto) {
+      const img = document.createElement('img');
+      img.src = authorPhoto;
+      img.alt = '';
+      img.className = 'w-10 h-10 rounded-full';
+      img.width = 40;
+      img.height = 40;
+      img.loading = 'lazy';
+      img.decoding = 'async';
+      row.appendChild(img);
+    } else {
+      const fallback = document.createElement('div');
+      fallback.className = 'w-10 h-10 rounded-full bg-gray-300 dark:bg-gray-600 flex items-center justify-center';
+      const initial = document.createElement('span');
+      initial.className = 'text-sm font-medium';
+      initial.textContent = (authorName[0] || 'A').toUpperCase();
+      fallback.appendChild(initial);
+      row.appendChild(fallback);
+    }
+
+    const body = document.createElement('div');
+    body.className = 'flex-1 min-w-0';
+
+    const meta = document.createElement('div');
+    meta.className = 'flex flex-wrap items-center gap-x-2 text-sm';
+
+    if (authorUrl) {
+      const authorLink = document.createElement('a');
+      authorLink.href = authorUrl;
+      authorLink.className = 'font-medium hover:text-blue-600';
+      authorLink.target = '_blank';
+      authorLink.rel = 'noopener';
+      authorLink.textContent = authorName;
+      meta.appendChild(authorLink);
+    } else {
+      const authorText = document.createElement('span');
+      authorText.className = 'font-medium';
+      authorText.textContent = authorName;
+      meta.appendChild(authorText);
+    }
+
+    const action = document.createElement('span');
+    action.className = 'text-gray-500';
+    action.textContent = mention['wm-property'] === 'in-reply-to' ? 'replied' : 'mentioned this';
+    meta.appendChild(action);
+
+    if (publishedDate && !Number.isNaN(publishedDate.getTime())) {
+      const time = document.createElement('time');
+      time.className = 'text-gray-500';
+      time.dateTime = publishedDate.toISOString();
+      time.textContent = publishedDate.toLocaleDateString();
+      meta.appendChild(time);
+    }
+
+    body.appendChild(meta);
+
+    const text = truncate(content.text || htmlToText(content.html), 280);
+    if (text) {
+      const contentEl = document.createElement('div');
+      contentEl.className = 'mt-2 text-gray-700 dark:text-gray-300';
+      contentEl.textContent = text;
+      body.appendChild(contentEl);
+    }
+
+    if (mentionUrl) {
+      const originalWrapper = document.createElement('div');
+      originalWrapper.className = 'mt-2';
+      const original = document.createElement('a');
+      original.href = mentionUrl;
+      original.className = 'text-sm text-blue-600 hover:text-blue-800';
+      original.target = '_blank';
+      original.rel = 'noopener';
+      original.textContent = 'View original';
+      originalWrapper.appendChild(original);
+      body.appendChild(originalWrapper);
+    }
+
+    row.appendChild(body);
+    article.appendChild(row);
+    return article;
   }
 
   function showEmptyState(container) {
-    container.innerHTML = `
-      <div class="text-center py-8 text-gray-500">
-        <p>No webmentions yet. Be the first to respond!</p>
-        <p class="text-sm mt-2">
-          <a href="https://indieweb.org/Webmention" target="_blank" rel="noopener" class="text-blue-600 hover:text-blue-800">
-            Learn about webmentions
-          </a>
-        </p>
-      </div>
-    `;
+    const wrapper = document.createElement('div');
+    wrapper.className = 'text-center py-8 text-gray-500';
+
+    const empty = document.createElement('p');
+    empty.textContent = 'No webmentions yet. Be the first to respond!';
+
+    const learnMore = document.createElement('p');
+    learnMore.className = 'text-sm mt-2';
+    const link = document.createElement('a');
+    link.href = 'https://indieweb.org/Webmention';
+    link.target = '_blank';
+    link.rel = 'noopener';
+    link.className = 'text-blue-600 hover:text-blue-800';
+    link.textContent = 'Learn about webmentions';
+    learnMore.appendChild(link);
+
+    wrapper.append(empty, learnMore);
+    container.replaceChildren(wrapper);
   }
 
   // Initialize webmentions when DOM is ready
