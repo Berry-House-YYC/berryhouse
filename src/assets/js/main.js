@@ -24,14 +24,17 @@
     darkToggle.setAttribute('aria-pressed', isDark ? 'true' : 'false');
     darkToggle.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
   };
-  const applyTheme = (isDark) => {
+  const applyTheme = (isDark, persist = true) => {
     document.documentElement.classList.toggle('dark', isDark);
-    localStorage.setItem('theme', isDark ? 'dark' : 'light');
+    if (persist) localStorage.setItem('theme', isDark ? 'dark' : 'light');
     setToggleUI(isDark);
   };
   const savedTheme = localStorage.getItem('theme');
   const initialDark = savedTheme ? savedTheme === 'dark' : prefersDark.matches;
-  applyTheme(initialDark);
+  applyTheme(initialDark, false);
+  prefersDark.addEventListener('change', (event) => {
+    if (!localStorage.getItem('theme')) applyTheme(event.matches, false);
+  });
   if (darkToggle) {
     darkToggle.addEventListener('click', () => applyTheme(!document.documentElement.classList.contains('dark')));
   }
@@ -40,18 +43,16 @@
   const fontInc = document.getElementById('font-inc');
   const fontDec = document.getElementById('font-dec');
   const contrastToggle = document.getElementById('contrast-toggle');
-  const motionToggle = document.getElementById('motion-toggle');
 
   const applyA11y = () => {
     const size = parseFloat(localStorage.getItem('fontScale') || '1');
     const highContrast = localStorage.getItem('highContrast') === '1';
-    const reduceMotion = localStorage.getItem('reduceMotion') === '1';
     
     // Apply all changes in a single batch to prevent layout thrashing
     requestAnimationFrame(() => {
       document.documentElement.style.setProperty('font-size', (size * 100) + '%');
       document.documentElement.classList.toggle('contrast', highContrast);
-      document.documentElement.classList.toggle('reduce-motion', reduceMotion);
+      if (contrastToggle) contrastToggle.setAttribute('aria-pressed', highContrast ? 'true' : 'false');
     });
   };
   applyA11y();
@@ -71,11 +72,6 @@
     localStorage.setItem('highContrast', v);
     applyA11y();
   });
-  if (motionToggle) motionToggle.addEventListener('click', () => {
-    const v = localStorage.getItem('reduceMotion') === '1' ? '0' : '1';
-    localStorage.setItem('reduceMotion', v);
-    applyA11y();
-  });
 
   // Mobile navigation toggle
   const hamburger = document.getElementById('hamburger');
@@ -83,10 +79,26 @@
   if (hamburger && primaryNav) {
     // Ensure initial aria state
     hamburger.setAttribute('aria-expanded', primaryNav.classList.contains('hidden') ? 'false' : 'true');
+    const closeNav = () => {
+      primaryNav.classList.add('hidden');
+      hamburger.classList.remove('open');
+      hamburger.setAttribute('aria-expanded', 'false');
+    };
     hamburger.addEventListener('click', () => {
       const isHidden = primaryNav.classList.toggle('hidden');
       hamburger.classList.toggle('open', !isHidden);
       hamburger.setAttribute('aria-expanded', isHidden ? 'false' : 'true');
+    });
+    document.addEventListener('click', (event) => {
+      if (!primaryNav.classList.contains('hidden') && !primaryNav.contains(event.target) && !hamburger.contains(event.target)) {
+        closeNav();
+      }
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && !primaryNav.classList.contains('hidden')) {
+        closeNav();
+        hamburger.focus();
+      }
     });
   }
 
@@ -124,11 +136,9 @@
     const applyFontPref = (useSystemFonts) => {
       if (useSystemFonts) {
         document.documentElement.classList.add('system-fonts');
-        fontToggle.textContent = 'Web Fonts';
         fontToggle.setAttribute('aria-pressed', 'true');
       } else {
         document.documentElement.classList.remove('system-fonts');
-        fontToggle.textContent = 'System Fonts';
         fontToggle.setAttribute('aria-pressed', 'false');
       }
     };
@@ -148,4 +158,52 @@
       applyFontPref(false);
     }
   }
+
+  // Share/copy buttons. Values are read from data attributes so post titles never need inline JavaScript escaping.
+  const copyText = async (text) => {
+    if (navigator.clipboard && window.isSecureContext) {
+      try {
+        await navigator.clipboard.writeText(text);
+        return;
+      } catch {}
+    }
+    const textarea = document.createElement('textarea');
+    textarea.value = text;
+    textarea.setAttribute('readonly', '');
+    textarea.style.position = 'fixed';
+    textarea.style.opacity = '0';
+    document.body.appendChild(textarea);
+    textarea.select();
+    const copied = document.execCommand('copy');
+    textarea.remove();
+    if (!copied) throw new Error('Clipboard copy was rejected');
+  };
+
+  document.addEventListener('click', async (event) => {
+    const button = event.target.closest('[data-share-button]');
+    if (!button) return;
+
+    const url = button.dataset.shareUrl || window.location.href;
+    const label = button.querySelector('[data-share-label]');
+    const originalLabel = label ? label.textContent : '';
+
+    try {
+      await copyText(url);
+      if (label) {
+        label.textContent = 'Copied!';
+        setTimeout(() => {
+          label.textContent = originalLabel;
+        }, 1800);
+      }
+    } catch (error) {
+      console.warn('Share/copy failed:', error);
+      if (label) {
+        label.textContent = 'Copy failed';
+        setTimeout(() => {
+          label.textContent = originalLabel;
+        }, 1800);
+      }
+    }
+  });
+
 })();

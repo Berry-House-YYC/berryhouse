@@ -16,8 +16,13 @@ class EasterEggs {
     this.setupTypingEasterEgg();
   }
 
+  isEditableTarget(target) {
+    return Boolean(target && target.closest && target.closest('input, textarea, select, [contenteditable]:not([contenteditable="false"])'));
+  }
+
   setupKonamiCode() {
     document.addEventListener('keydown', (e) => {
+      if (this.isEditableTarget(e.target)) return;
       if (e.code === this.konamiCode[this.konamiIndex]) {
         this.konamiIndex++;
         if (this.konamiIndex === this.konamiCode.length) {
@@ -90,19 +95,19 @@ class EasterEggs {
     let resetTimer;
     
     // Use a more specific selector that won't interfere with navigation
-    const logo = document.querySelector('header h1 a, header .site-title a');
+    const logo = document.querySelector('[data-site-logo]');
     
     if (logo) {
       logo.addEventListener('click', (e) => {
         // Only trigger easter egg if we're already on the home page
-        if (window.location.pathname === '/') {
+        if (window.location.pathname === '/' && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+          e.preventDefault();
           clickCount++;
           if (clickCount === 7) {
-            e.preventDefault();
             this.triggerClickEasterEgg();
             clickCount = 0;
           }
-          
+
           // Reset counter after 3 seconds of no clicks
           clearTimeout(resetTimer);
           resetTimer = setTimeout(() => {
@@ -133,6 +138,7 @@ class EasterEggs {
     const secretWord = 'blog';
     
     document.addEventListener('keypress', (e) => {
+      if (this.isEditableTarget(e.target)) return;
       typedSequence += e.key.toLowerCase();
       
       if (typedSequence.length > secretWord.length) {
