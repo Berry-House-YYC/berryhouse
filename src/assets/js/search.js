@@ -1,58 +1,78 @@
 (function() {
   let searchIndex = null;
   let flexSearch = null;
+  let initializePromise = null;
+  let flexSearchPromise = null;
 
-  // Initialize search when DOM is ready
   document.addEventListener('DOMContentLoaded', initializeSearch);
 
-  async function initializeSearch() {
+  function initializeSearch() {
     const searchInput = document.getElementById('q');
-    const searchResults = document.getElementById('search-results');
-    
+    let searchResults = document.getElementById('search-results');
+
     if (!searchInput) return;
+    if (!searchResults) searchResults = createSearchResultsContainer();
 
-    try {
-      // FlexSearch should already be loaded via script tag
-      if (typeof FlexSearch === 'undefined') {
-        throw new Error('FlexSearch library not found. Make sure flexsearch.min.js is loaded.');
-      }
+    setupSearchListeners(searchInput, searchResults);
+  }
 
-      // Load search index
-      const response = await fetch('/search.json');
-      if (!response.ok) {
-        throw new Error(`Failed to load search index: ${response.status}`);
-      }
-      
-      searchIndex = await response.json();
-      
-      if (!Array.isArray(searchIndex) || searchIndex.length === 0) {
-        console.warn('Search index is empty or invalid');
-        return;
-      }
+  function loadFlexSearch() {
+    if (typeof FlexSearch !== 'undefined') return Promise.resolve();
+    if (flexSearchPromise) return flexSearchPromise;
 
-      // Initialize FlexSearch
-      flexSearch = new FlexSearch.Index({
-        tokenize: 'forward',
-        cache: true,
-        resolution: 9
-      });
+    flexSearchPromise = new Promise((resolve, reject) => {
+      const script = document.createElement('script');
+      script.src = '/assets/vendor/flexsearch/flexsearch.compact.min.js';
+      script.async = true;
+      script.onload = () => resolve();
+      script.onerror = () => reject(new Error('FlexSearch library failed to load'));
+      document.head.appendChild(script);
+    });
 
-      // Add documents to search index
-      searchIndex.forEach((item, index) => {
-        if (item && item.title) {
-          const searchText = `${item.title} ${item.description || ''} ${item.content || ''} ${(item.tags || []).join(' ')}`;
-          flexSearch.add(index, searchText);
+    return flexSearchPromise;
+  }
+
+  function ensureSearchInitialized() {
+    if (initializePromise) return initializePromise;
+
+    initializePromise = (async () => {
+      try {
+        await loadFlexSearch();
+
+        const response = await fetch('/search.json');
+        if (!response.ok) {
+          throw new Error(`Failed to load search index: ${response.status}`);
         }
-      });
 
-      // Set up search event listeners
-      setupSearchListeners(searchInput, searchResults);
-      
-      console.log(`Search initialized with ${searchIndex.length} items`);
-      
-    } catch (error) {
-      console.error('Search initialization failed:', error);
-    }
+        searchIndex = await response.json();
+
+        if (!Array.isArray(searchIndex) || searchIndex.length === 0) {
+          console.warn('Search index is empty or invalid');
+          return false;
+        }
+
+        flexSearch = new FlexSearch.Index({
+          tokenize: 'forward',
+          cache: true,
+          resolution: 9
+        });
+
+        searchIndex.forEach((item, index) => {
+          if (item && item.title) {
+            const searchText = `${item.title} ${item.description || ''} ${item.content || ''} ${(item.tags || []).join(' ')}`;
+            flexSearch.add(index, searchText);
+          }
+        });
+
+        console.log(`Search initialized with ${searchIndex.length} items`);
+        return true;
+      } catch (error) {
+        console.error('Search initialization failed:', error);
+        return false;
+      }
+    })();
+
+    return initializePromise;
   }
 
   function setupSearchListeners(searchInput, searchResults) {
@@ -75,21 +95,31 @@
     searchInput.addEventListener('focus', (e) => {
       if (e.target.value.trim().length >= 2) {
         performSearch(e.target.value.trim(), searchResults);
+      } else {
+        ensureSearchInitialized();
       }
     });
 
-    // Hide results when clicking outside
     document.addEventListener('click', (e) => {
       if (!searchInput.contains(e.target) && !searchResults?.contains(e.target)) {
         hideSearchResults(searchResults);
       }
     });
 
-    // Keyboard navigation
-    searchInput.addEventListener('keydown', (e) => {
-      if (!searchResults) return;
-      
-      const items = searchResults.querySelectorAll('a');
+    document.addEventListener('keydown', (e) => {
+      const results = document.getElementById('search-results');
+      if (!results || results.classList.contains('hidden')) return;
+      if (!(e.target === searchInput || results.contains(e.target))) return;
+
+      const items = results.querySelectorAll('a');
+      if (!items.length) {
+        if (e.key === 'Escape') {
+          hideSearchResults(results);
+          searchInput.focus();
+        }
+        return;
+      }
+
       const currentFocus = document.activeElement;
       let currentIndex = Array.from(items).indexOf(currentFocus);
 
@@ -99,22 +129,26 @@
         items[currentIndex]?.focus();
       } else if (e.key === 'ArrowUp') {
         e.preventDefault();
-        currentIndex = currentIndex > 0 ? currentIndex - 1 : items.length - 1;
-        items[currentIndex]?.focus();
+        if (currentIndex <= 0) {
+          searchInput.focus();
+        } else {
+          items[currentIndex - 1]?.focus();
+        }
       } else if (e.key === 'Escape') {
-        hideSearchResults(searchResults);
-        searchInput.blur();
+        hideSearchResults(results);
+        searchInput.focus();
       }
     });
   }
 
-  function performSearch(query, searchResults) {
-    if (!flexSearch || !searchIndex) return;
+  async function performSearch(query, searchResults) {
+    const initialized = await ensureSearchInitialized();
+    if (!initialized || !flexSearch || !searchIndex) return;
 
     try {
       const results = flexSearch.search(query, { limit: 8 });
-      const items = results.map(index => searchIndex[index]);
-      
+      const items = results.map(index => searchIndex[index]).filter(Boolean);
+
       displaySearchResults(items, query, searchResults);
     } catch (error) {
       console.warn('Search failed:', error);
@@ -126,41 +160,130 @@
       // Create search results container if it doesn't exist
       searchResults = createSearchResultsContainer();
     }
+    if (!searchResults) return;
+
+    searchResults.replaceChildren();
 
     if (items.length === 0) {
-      searchResults.innerHTML = `
-        <div class="p-4 text-gray-500">
-          No results found for "${query}"
-        </div>
-      `;
+      const empty = document.createElement('div');
+      empty.className = 'p-4 text-gray-500';
+      empty.textContent = `No results found for "${query}"`;
+      searchResults.appendChild(empty);
     } else {
-      searchResults.innerHTML = items.map(item => `
-        <a href="${item.id}" class="block p-3 hover:bg-gray-50 dark:hover:bg-gray-800 border-b border-gray-100 dark:border-gray-700 last:border-b-0">
-          <div class="font-medium text-gray-900 dark:text-gray-100">${highlightMatch(item.title, query)}</div>
-          <div class="text-sm text-gray-600 dark:text-gray-400 mt-1">${highlightMatch(item.description || item.content, query)}</div>
-          ${item.tags.length > 0 ? `
-            <div class="flex flex-wrap gap-1 mt-2">
-              ${item.tags.slice(0, 3).map(tag => `<span class="text-xs px-2 py-0.5 bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 rounded">#${tag}</span>`).join('')}
-            </div>
-          ` : ''}
-        </a>
-      `).join('');
+      items.forEach(item => {
+        searchResults.appendChild(renderResult(item, query));
+      });
     }
 
     searchResults.classList.remove('hidden');
+  }
+
+  function renderResult(item, query) {
+    const link = document.createElement('a');
+    link.href = safeInternalPath(item.url || item.id);
+    link.className = 'block p-3 hover:bg-gray-50 dark:hover:bg-gray-800 border-b border-gray-100 dark:border-gray-700 last:border-b-0';
+
+    const title = document.createElement('div');
+    title.className = 'font-medium text-gray-900 dark:text-gray-100';
+    appendHighlightedText(title, item.title || 'Untitled', query, 'bg-yellow-200 dark:bg-yellow-800');
+
+    const snippet = document.createElement('div');
+    snippet.className = 'text-sm text-gray-600 dark:text-gray-400 mt-1';
+    appendHighlightedText(snippet, makeSnippet(item.description || item.content || '', query, 150), query, 'bg-yellow-200 dark:bg-yellow-800');
+
+    link.append(title, snippet);
+
+    const tags = Array.isArray(item.tags) ? item.tags.slice(0, 3) : [];
+    if (tags.length > 0) {
+      const tagRow = document.createElement('div');
+      tagRow.className = 'flex flex-wrap gap-1 mt-2';
+      tags.forEach(tag => {
+        const badge = document.createElement('span');
+        badge.className = 'text-xs px-2 py-0.5 bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 rounded';
+        badge.textContent = `#${tag}`;
+        tagRow.appendChild(badge);
+      });
+      link.appendChild(tagRow);
+    }
+
+    return link;
+  }
+
+  function safeInternalPath(value) {
+    return (typeof value === 'string' && value.startsWith('/') && !value.startsWith('//')) ? value : '#';
+  }
+
+  function escapeRegExp(value) {
+    return String(value).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  }
+
+  function appendHighlightedText(parent, text, query, markClass) {
+    const source = String(text || '');
+    if (!source) return;
+    if (!query) {
+      parent.textContent = source;
+      return;
+    }
+
+    const regex = new RegExp(escapeRegExp(query), 'gi');
+    let lastIndex = 0;
+    let match;
+    let found = false;
+
+    while ((match = regex.exec(source)) !== null) {
+      found = true;
+      if (match.index > lastIndex) {
+        parent.appendChild(document.createTextNode(source.slice(lastIndex, match.index)));
+      }
+      const mark = document.createElement('mark');
+      mark.className = markClass;
+      mark.textContent = match[0];
+      parent.appendChild(mark);
+      lastIndex = match.index + match[0].length;
+      if (match[0].length === 0) regex.lastIndex += 1;
+    }
+
+    if (!found) {
+      parent.textContent = source;
+      return;
+    }
+
+    if (lastIndex < source.length) {
+      parent.appendChild(document.createTextNode(source.slice(lastIndex)));
+    }
+  }
+
+  function makeSnippet(text, query, maxLength) {
+    const normalized = String(text || '').replace(/\s+/g, ' ').trim();
+    if (normalized.length <= maxLength) return normalized;
+
+    const queryIndex = query ? normalized.toLowerCase().indexOf(query.toLowerCase()) : -1;
+    if (queryIndex === -1) return `${normalized.slice(0, maxLength).trimEnd()}…`;
+
+    const start = Math.max(0, queryIndex - Math.floor(maxLength / 3));
+    const end = Math.min(normalized.length, start + maxLength);
+    const prefix = start > 0 ? '…' : '';
+    const suffix = end < normalized.length ? '…' : '';
+    return `${prefix}${normalized.slice(start, end).trim()}${suffix}`;
   }
 
   function createSearchResultsContainer() {
     const searchForm = document.querySelector('form[role="search"]');
     if (!searchForm) return null;
 
+    const existing = document.getElementById('search-results');
+    if (existing) return existing;
+
     const container = document.createElement('div');
     container.id = 'search-results';
     container.className = 'absolute top-full left-0 right-0 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-b-md shadow-lg z-50 max-h-96 overflow-y-auto hidden';
-    
+    container.setAttribute('role', 'region');
+    container.setAttribute('aria-label', 'Search results');
+    container.setAttribute('aria-live', 'polite');
+
     searchForm.style.position = 'relative';
     searchForm.appendChild(container);
-    
+
     return container;
   }
 
@@ -168,28 +291,5 @@
     if (searchResults) {
       searchResults.classList.add('hidden');
     }
-  }
-
-  function highlightMatch(text, query) {
-    if (!text || !query) return text || '';
-    
-    const regex = new RegExp(`(${query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'gi');
-    return text.replace(regex, '<mark class="bg-yellow-200 dark:bg-yellow-800">$1</mark>');
-  }
-
-  function loadScript(src) {
-    return new Promise((resolve, reject) => {
-      const script = document.createElement('script');
-      script.src = src;
-      script.onload = () => {
-        console.log('Script loaded successfully:', src);
-        resolve();
-      };
-      script.onerror = (error) => {
-        console.error('Script failed to load:', src, error);
-        reject(error);
-      };
-      document.head.appendChild(script);
-    });
   }
 })();
