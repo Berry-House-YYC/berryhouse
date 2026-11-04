@@ -110,7 +110,7 @@
 .prose blockquote { overflow-wrap: anywhere; word-break: break-word; }
 
 /* Prevent inline code from forcing overflow */
-.prose :not(pre) > code { white-space: normal; word-break: break-word; overflow-wrap: anywhere; }
+:not(pre) > code { white-space: normal; word-break: break-word; overflow-wrap: anywhere; }
 
 /* Ensure HLJS themes don't override background/text inside prose blocks */
 .prose pre code.hljs,
@@ -118,6 +118,109 @@
 .prose pre .hljs {
   background: transparent !important;
   color: inherit;
+}
+
+/* Accessible syntax token palette. The code block backgrounds are the site's
+   gray-100/gray-900 surfaces rather than the Highlight.js theme backgrounds,
+   so token colors are pinned to palettes with at least 4.5:1 contrast. */
+pre .hljs-comment,
+pre .hljs-quote {
+  color: #4b5563 !important;
+}
+pre .hljs-keyword,
+pre .hljs-selector-tag,
+pre .hljs-doctag,
+pre .hljs-template-tag {
+  color: #7f1d1d !important;
+}
+pre .hljs-string,
+pre .hljs-regexp,
+pre .hljs-addition {
+  color: #166534 !important;
+}
+pre .hljs-number,
+pre .hljs-literal,
+pre .hljs-symbol,
+pre .hljs-bullet,
+pre .hljs-link {
+  color: #7c2d12 !important;
+}
+pre .hljs-title,
+pre .hljs-title.function_,
+pre .hljs-title.class_,
+pre .hljs-function {
+  color: #1e40af !important;
+}
+pre .hljs-attr,
+pre .hljs-attribute,
+pre .hljs-variable,
+pre .hljs-template-variable,
+pre .hljs-name,
+pre .hljs-selector-id,
+pre .hljs-selector-class,
+pre .hljs-selector-attr {
+  color: #71410d !important;
+}
+pre .hljs-type,
+pre .hljs-built_in,
+pre .hljs-builtin-name,
+pre .hljs-class,
+pre .hljs-section {
+  color: #5b21b6 !important;
+}
+pre .hljs-meta,
+pre .hljs-deletion {
+  color: #6b21a8 !important;
+}
+
+.dark pre .hljs-comment,
+.dark pre .hljs-quote {
+  color: #9ca3af !important;
+}
+.dark pre .hljs-keyword,
+.dark pre .hljs-selector-tag,
+.dark pre .hljs-doctag,
+.dark pre .hljs-template-tag {
+  color: #fca5a5 !important;
+}
+.dark pre .hljs-string,
+.dark pre .hljs-regexp,
+.dark pre .hljs-addition {
+  color: #86efac !important;
+}
+.dark pre .hljs-number,
+.dark pre .hljs-literal,
+.dark pre .hljs-symbol,
+.dark pre .hljs-bullet,
+.dark pre .hljs-link {
+  color: #fdba74 !important;
+}
+.dark pre .hljs-title,
+.dark pre .hljs-title.function_,
+.dark pre .hljs-title.class_,
+.dark pre .hljs-function {
+  color: #93c5fd !important;
+}
+.dark pre .hljs-attr,
+.dark pre .hljs-attribute,
+.dark pre .hljs-variable,
+.dark pre .hljs-template-variable,
+.dark pre .hljs-name,
+.dark pre .hljs-selector-id,
+.dark pre .hljs-selector-class,
+.dark pre .hljs-selector-attr {
+  color: #fde68a !important;
+}
+.dark pre .hljs-type,
+.dark pre .hljs-built_in,
+.dark pre .hljs-builtin-name,
+.dark pre .hljs-class,
+.dark pre .hljs-section {
+  color: #c4b5fd !important;
+}
+.dark pre .hljs-meta,
+.dark pre .hljs-deletion {
+  color: #d8b4fe !important;
 }
 
 /* Mobile hamburger animation */
@@ -188,7 +291,7 @@
 :root {
   --bg: #fefbff;
   --text: #1a1625;
-  --surface: #f7f2fa;
+  --surface: #fbf8fd;
   --accent: #ef4444; /* red-500 */
   --accent-light: #f87171; /* red-400 */
   --border: #fecaca; /* red-200 */
@@ -236,9 +339,18 @@
 
 
 
-/* System fonts toggle */
+:root {
+  --font-system: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  --font-body: 'Public Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Young Serif', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* The system-fonts preference swaps the font variables at the root. Keeping
+   the override variable-based avoids coupling font families to Tailwind's
+   font-bold/font-semibold utility classes. */
 .system-fonts {
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  --font-body: var(--font-system);
+  --font-display: var(--font-system);
 }
 
 html {
@@ -252,18 +364,37 @@ html {
 *, *::before, *::after { box-sizing: inherit; }
 
 /* Global overflow guards for common culprits */
+.wrap-anywhere { overflow-wrap: anywhere; }
 img, table, iframe, pre, code { max-width: 100%; }
+pre { overflow-x: auto; }
 iframe { width: 100%; }
 
 body {
-  font-family: 'Public Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-family: var(--font-body);
   line-height: 1.6;
 }
 
-/* Use Young Serif for all headings */
+h1, h2, h3, h4, h5, h6, p, li, blockquote, td, th {
+  overflow-wrap: anywhere;
+}
+
+/* Use Young Serif for headings and explicit display text */
 h1, h2, h3, h4, h5, h6,
-.font-bold, .font-semibold {
-  font-family: 'Young Serif', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* Pressed accessibility controls need a visible state in addition to aria-pressed. */
+#a11y-menu [aria-pressed="true"] {
+  background-color: #fee2e2;
+  border-color: #dc2626;
+  color: #991b1b;
+}
+
+.dark #a11y-menu [aria-pressed="true"] {
+  background-color: rgba(127, 29, 29, 0.55);
+  border-color: #f87171;
+  color: #fecaca;
 }
 
 /* Base accessibility improvements */
@@ -324,4 +455,137 @@ h1, h2, h3, h4, h5, h6,
   .prose :where(a, a:visited):not(:where(.not-prose *)) {
     @apply text-red-700 dark:text-red-300 underline underline-offset-2 decoration-red-300 hover:text-red-800 dark:hover:text-red-200 hover:decoration-red-400;
   }
+}
+
+.text-green-600 {
+  color: #15803d;
+}
+
+.text-red-600 {
+  color: #b91c1c;
+}
+
+.dark .text-gray-400:not([class*="dark:text-"]),
+.dark .text-gray-500:not([class*="dark:text-"]),
+.dark .text-gray-600:not([class*="dark:text-"]),
+.dark .text-gray-700:not([class*="dark:text-"]) {
+  color: #d1d5db;
+}
+
+.dark .text-blue-500:not([class*="dark:text-"]),
+.dark .text-blue-600:not([class*="dark:text-"]),
+.dark .text-blue-700:not([class*="dark:text-"]) {
+  color: #60a5fa;
+}
+
+.dark .text-red-500:not([class*="dark:text-"]),
+.dark .text-red-600:not([class*="dark:text-"]),
+.dark .text-red-700:not([class*="dark:text-"]) {
+  color: #f87171;
+}
+
+.dark .text-green-500:not([class*="dark:text-"]),
+.dark .text-green-600:not([class*="dark:text-"]),
+.dark .text-green-700:not([class*="dark:text-"]) {
+  color: #4ade80;
+}
+
+.dark [class*="hover:text-blue-600"]:hover:not([class*="dark:hover:text-"]),
+.dark [class*="hover:text-blue-700"]:hover:not([class*="dark:hover:text-"]),
+.dark [class*="hover:text-blue-800"]:hover:not([class*="dark:hover:text-"]) {
+  color: #93c5fd;
+}
+
+.dark [class*="hover:text-red-600"]:hover:not([class*="dark:hover:text-"]),
+.dark [class*="hover:text-red-700"]:hover:not([class*="dark:hover:text-"]),
+.dark [class*="hover:text-red-800"]:hover:not([class*="dark:hover:text-"]) {
+  color: #fca5a5;
+}
+
+.dark [class*="hover:text-green-600"]:hover:not([class*="dark:hover:text-"]),
+.dark [class*="hover:text-green-700"]:hover:not([class*="dark:hover:text-"]),
+.dark [class*="hover:text-green-800"]:hover:not([class*="dark:hover:text-"]) {
+  color: #86efac;
+}
+
+    .contrast { filter: contrast(1.2) saturate(1.1); }
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      *, *::before, *::after {
+        transition: none !important;
+        animation: none !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+      }
+      .fade-in, .stagger-1, .stagger-2, .stagger-3, .stagger-4 {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
+
+
+@font-face {
+  font-family: 'Public Sans';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 300;
+  src: url('../fonts/public-sans-latin-300-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Public Sans';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url('../fonts/public-sans-latin-400-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Public Sans';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url('../fonts/public-sans-latin-500-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Public Sans';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url('../fonts/public-sans-latin-600-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Public Sans';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url('../fonts/public-sans-latin-700-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Public Sans';
+  font-style: italic;
+  font-display: swap;
+  font-weight: 400;
+  src: url('../fonts/public-sans-latin-400-italic.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Public Sans';
+  font-style: italic;
+  font-display: swap;
+  font-weight: 600;
+  src: url('../fonts/public-sans-latin-600-italic.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Young Serif';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url('../fonts/young-serif-latin-400-normal.woff2') format('woff2');
 }
