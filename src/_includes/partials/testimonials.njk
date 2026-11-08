@@ -9,14 +9,14 @@
 <section class="not-prose mt-8" aria-labelledby="testimonials-heading">
   <details class="group border rounded-lg bg-white dark:bg-gray-900 border-red-200/60 dark:border-red-900/40">
     <summary class="flex items-center justify-between cursor-pointer list-none px-4 py-3">
-      <h2 id="testimonials-heading" class="text-xl font-semibold">Testimonials</h2>
+      <span id="testimonials-heading" role="heading" aria-level="2" class="text-xl font-semibold">Testimonials</span>
       <span class="text-sm text-gray-600 dark:text-gray-400">{{ (testimonials | default([])).length }} total ▾</span>
     </summary>
   <ul class="grid gap-4 md:grid-cols-2 px-4 pb-4">
     {% for t in testimonials | default([]) %}
       <li class="p-4 rounded border bg-white dark:bg-gray-900 flex flex-col items-center text-center gap-3">
         {% if t.profile_picture %}
-          <img src="{{ t.profile_picture }}" alt="Photo of {{ t.name }}" class="w-16 h-16 md:w-20 md:h-20 object-cover rounded-md mx-auto" loading="lazy" />
+          <img src="{{ t.profile_picture }}" alt="Photo of {{ t.name }}" class="w-16 h-16 md:w-20 md:h-20 object-cover rounded-md mx-auto" width="160" height="160" loading="lazy" decoding="async" />
         {% endif %}
         <div class="w-full">
           <p class="text-sm text-gray-600 dark:text-gray-400">{{ stars(t.stars | default(5)) }}</p>
