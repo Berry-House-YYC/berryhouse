@@ -35,8 +35,11 @@ async function loadPortfolioDemos() {
     const fm = matter(raw);
     const slug = slugFromFile(f);
     const demo = fm.data?.links?.demo || null;
-    if (demo) {
+    const demoOffline = Boolean(fm.data?.demoOffline);
+    if (demo && !demoOffline) {
       items.push({ slug, demo });
+    } else if (demoOffline) {
+      console.warn(`Skipping ${f}: demo is marked offline`);
     } else {
       console.warn(`Skipping ${f}: no links.demo in front matter`);
     }
@@ -48,12 +51,9 @@ async function loadPortfolioDemos() {
   await ensureDir(OUT_DIR);
   const items = await loadPortfolioDemos();
   // Optional: filter by slug passed as first positional arg or --slug=<value>
-  const arg = process.argv[2] || '';
-  let slugArg = arg;
-  if (!slugArg) {
-    const slugFlag = (process.argv.find(a => a.startsWith('--slug=')) || '').split('=')[1];
-    slugArg = slugFlag || '';
-  }
+  const positionalSlug = process.argv.slice(2).find(a => !a.startsWith('--')) || '';
+  const slugFlag = (process.argv.find(a => a.startsWith('--slug=')) || '').split('=')[1];
+  const slugArg = positionalSlug || slugFlag || '';
   const filtered = slugArg ? items.filter(i => i.slug === slugArg) : items;
   if (slugArg && filtered.length === 0) {
     console.error(`No portfolio item found with slug: ${slugArg}`);
