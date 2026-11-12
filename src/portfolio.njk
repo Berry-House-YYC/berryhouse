@@ -1,35 +1,40 @@
 ---
 layout: layouts/base.njk
 title: Portfolio
+description: "Selected Berry House client work, community infrastructure, themes, tools, experiments, and archived project artifacts."
 permalink: /portfolio/
 ---
 
 <h1 class="text-2xl font-bold mb-4">Portfolio</h1>
-<p class="text-gray-600 dark:text-gray-400 mb-6">Selected JAMstack and web development work. Case studies highlight goals, approach, and outcomes.</p>
+<p class="text-gray-600 dark:text-gray-400 mb-6">Selected client work, community infrastructure, themes, tools, and experiments. Retired or offline projects are labeled and kept as artifacts.</p>
 
 <section class="space-y-8">
   {% if collections.portfolio and collections.portfolio.length %}
-    <ul class="grid gap-6 grid-cols-2 lg:grid-cols-3">
-      {% for item in collections.portfolio | sortByDateDesc %}
+    {% from "partials/portfolio-image.njk" import portfolioImage %}
+    <ul class="grid gap-6 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
+      {% for item in collections.portfolio | sortPortfolio %}
         {% set slug = (item.url or '') | replace('/portfolio/', '') | replace('/', '') %}
         {% set itemTitle = item.data.title or item.fileSlug %}
-        {% set itemDesc = item.data.description or item.data.docsDescription %}
+        {% set itemDesc = item.data.description %}
         {% set itemTech = item.data.technologies or item.data.tech %}
-        {% if not itemTech and item.data.docsTechnologies %}
-          {% set itemTech = item.data.docsTechnologies | split(',') | map('trim') %}
-        {% endif %}
-        <li class="border rounded p-3 md:p-4 bg-[var(--surface)]">
+        {% set status = item.data.status %}
+        <li class="border rounded p-3 md:p-4 bg-[var(--surface)] min-w-0 wrap-anywhere">
           {% if slug %}
           <a href="{{ item.url }}" class="block mb-3">
-            <img src="/assets/screenshots/{{ slug }}-live.png" alt="{{ itemTitle }} screenshot" class="w-full aspect-square object-cover rounded border" loading="lazy" />
+            {{ portfolioImage(slug, itemTitle + ' screenshot', 'w-full aspect-square object-cover rounded border', '(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw', 'eager' if loop.index <= 3 else 'lazy') }}
           </a>
           {% endif %}
-          <h2 class="text-lg md:text-xl font-semibold"><a href="{{ item.url }}">{{ itemTitle }}</a></h2>
+          <div class="flex flex-wrap items-start gap-2">
+            <h2 class="text-lg md:text-xl font-semibold flex-1 min-w-0"><a href="{{ item.url }}">{{ itemTitle }}</a></h2>
+            {% if status %}
+              <span class="px-2 py-0.5 rounded-full border border-gray-300 dark:border-gray-600 text-xs text-gray-700 dark:text-gray-200 whitespace-nowrap">{{ status | replace('-', ' ') }}</span>
+            {% endif %}
+          </div>
           {% if itemDesc %}
           <p class="text-gray-700 dark:text-gray-300">{{ itemDesc }}</p>
           {% endif %}
           {% if itemTech %}
-          <p class="text-sm text-gray-500 mt-2">Tech: {{ itemTech | join(', ') }}</p>
+          <p class="text-sm text-gray-600 dark:text-gray-400 mt-2">Tech: {{ itemTech | join(', ') }}</p>
           {% endif %}
         </li>
       {% endfor %}
@@ -43,4 +48,3 @@ permalink: /portfolio/
     <p class="text-sm text-gray-600 dark:text-gray-400">See <a href="/services/" class="underline">Services</a> or <a href="/contact/" class="underline">Contact</a> to get started.</p>
   </div>
 </section>
-

@@ -1,0 +1,16 @@
+{% macro portfolioImage(slug, alt, className="", sizes="100vw", loading="lazy") %}
+  {% set base = "/assets/screenshots/generated/" + slug + "-live" %}
+  {% set dims = slug | pngDimensions %}
+  <picture>
+    <source type="image/avif" srcset="{{ base }}-480.avif 480w, {{ base }}-960.avif 960w" sizes="{{ sizes }}">
+    <source type="image/webp" srcset="{{ base }}-480.webp 480w, {{ base }}-960.webp 960w" sizes="{{ sizes }}">
+    <img src="{{ base }}-960.jpg"
+         srcset="{{ base }}-480.jpg 480w, {{ base }}-960.jpg 960w"
+         sizes="{{ sizes }}"
+         alt="{{ alt }}"
+         class="{{ className }}"
+         loading="{{ loading }}"
+         decoding="async"
+         {% if dims %}width="{{ dims.width }}" height="{{ dims.height }}"{% endif %} />
+  </picture>
+{% endmacro %}

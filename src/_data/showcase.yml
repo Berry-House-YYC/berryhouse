@@ -64,24 +64,12 @@ sections:
 
   - title: Technical Deep-Dives
     items:
-      - name: Nicolas Hoizey
-        url: https://www.nicolas-hoizey.com
-        technologies: Eleventy with pack11ty, Rollup, Sass, SW, responsive images
-        indieWeb: Webmentions, microformats2, h-card, rich metadata
-        notable: Author of eleventy-plugin-images-responsiver; short URL manager
-        slug: nicolas-hoizey
       - name: Remy Sharp
         url: https://remysharp.com
         technologies: Custom build, modern JavaScript, Node.js
         indieWeb: Personal domain, webmentions (webmention.app)
         notable: JS Bin creator; coined "polyfill"; ffconf organizer; unrot.link
         slug: remy-sharp
-      - name: Raymond Camden
-        url: https://www.raymondcamden.com
-        technologies: Eleventy, Markdown workflow
-        indieWeb: Comprehensive RSS, long-term content ownership
-        notable: 6,700+ posts; educator; JavaScript and Vue expertise
-        slug: raymond-camden
       - name: Lea Verou
         url: https://lea.verou.me
         technologies: Eleventy, custom CSS innovations
@@ -124,12 +112,6 @@ sections:
         indieWeb: Webmentions, microformats2, h-card
         notable: Top Lighthouse scores; Eleventy community contributions
         slug: nicolas-hoizey
-      - name: Remy Sharp
-        url: https://remysharp.com
-        technologies: Custom Node.js, modern JavaScript
-        indieWeb: Personal domain; webmentions via webmention.app
-        notable: unrot.link; ffconf; hardware restoration writing
-        slug: remy-sharp
 
   - title: Modern Framework Implementations
     items:

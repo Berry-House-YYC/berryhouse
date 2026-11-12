@@ -4,6 +4,7 @@ title: Showcase
 description: A curated list of inspiring JAMstack, IndieWeb, and Digital Garden projects from the community.
 permalink: /showcase/
 ---
+{% from "partials/showcase-image.njk" import showcaseImage %}
 
 <section class="prose prose-zinc dark:prose-invert prose-headings:text-zinc-900 dark:prose-headings:text-zinc-100 prose-p:text-zinc-700 dark:prose-p:text-zinc-300">
   <h1>Showcase</h1>
@@ -16,12 +17,7 @@ permalink: /showcase/
         {% for item in section.items %}
           <article class="group rounded-lg border border-zinc-200 dark:border-zinc-700 overflow-hidden bg-white dark:bg-zinc-900 text-zinc-900 dark:text-zinc-100 shadow-sm hover:shadow-md transition-shadow">
               <div class="aspect-[3/2] bg-zinc-100 dark:bg-zinc-800 overflow-hidden">
-                <img
-                  src="/assets/screenshots/showcase/{{ item.slug }}.png"
-                  alt="Screenshot of {{ item.name }}"
-                  class="h-full w-full object-cover group-hover:scale-[1.01] transition-transform"
-                  loading="lazy"
-                />
+                {{ showcaseImage(item.slug, 'Screenshot of ' + item.name, 'h-full w-full object-cover group-hover:scale-[1.01] transition-transform', '(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw') }}
               </div>
               <div class="p-4">
                 <h3 class="text-lg font-semibold mb-1">
@@ -67,6 +63,6 @@ permalink: /showcase/
   </ol>
 
   <div class="not-prose my-6 flex flex-wrap gap-3">
-    <a href="{{ site.community.discord or 'https://discord.gg/4qdJecDNkt' }}" class="px-4 py-2 rounded border border-red-600 text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors">Submit via Discord</a>
+    <a href="mailto:{{ site.email }}?subject=Community%20showcase%20submission" class="px-4 py-2 rounded border border-red-600 text-red-700 dark:text-red-300 hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors no-underline decoration-transparent">Submit by email</a>
   </div>
 </section>
