@@ -6,7 +6,6 @@ author: Brennan Kenneth Brown
 date: 2025-08-05
 description: How I built a minimal reading list tracker in a weekend using vanilla JavaScript and local storage.
 tags: [projects, javascript, productivity, weekend]
-featuredImage: https://picsum.photos/800/400?random=5
 category: projects
 ---
 
@@ -62,8 +61,6 @@ const readingList = {
 **Keyboard Shortcuts**: `Cmd+K` to add, `Space` to mark read, `F` to filter.
 
 **Export Ready**: JSON export means I can migrate later if needed.
-
-![Reading list interface](https://picsum.photos/600/300?random=6 "Clean, minimal reading list interface")
 
 ## What I Learned
 

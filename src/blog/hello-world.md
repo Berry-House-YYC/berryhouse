@@ -7,6 +7,8 @@ date: 2025-08-01
 description: First post introducing the new JAMstack blog template.
 tags: [intro, meta]
 featuredImage: /assets/og-default.png
+featuredImageAlt: >-
+  Berry House branded preview card
 category: announcements
 ---
 

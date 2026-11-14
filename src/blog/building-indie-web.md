@@ -5,8 +5,8 @@ subtitle: Why I chose to create my own space online
 author: Brennan Kenneth Brown
 date: 2025-08-10
 description: Thoughts on digital ownership, privacy, and creating meaningful connections in the age of social media algorithms.
+category: indieweb
 tags: [indieweb, privacy, blogging, thoughts]
-featuredImage: https://picsum.photos/800/400?random=3
 ---
 
 In a world dominated by algorithmic feeds and corporate-controlled platforms, there's something deeply satisfying about carving out your own corner of the internet. This blog represents more than just a place to share thoughts—it's a statement about digital ownership and authentic connection.
@@ -14,8 +14,6 @@ In a world dominated by algorithmic feeds and corporate-controlled platforms, th
 ## The Problem with Platforms
 
 Social media platforms have trained us to think in soundbites. Twitter's character limits, Instagram's focus on visual perfection, and LinkedIn's professional posturing all shape how we communicate. But what happens to nuanced thought? What about the messy, incomplete ideas that need space to breathe and develop?
-
-![Digital landscape](https://picsum.photos/600/300?random=4 "The vast digital landscape")
 
 When we publish on these platforms, we're essentially **digital sharecroppers**—building value on land we don't own, subject to algorithm changes, policy shifts, and the whims of corporate priorities.
 

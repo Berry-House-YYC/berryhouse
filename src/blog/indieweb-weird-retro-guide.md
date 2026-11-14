@@ -7,7 +7,6 @@ date: 2025-08-22
 description: Learn the basics of the IndieWeb and easy ways to give your site a fun retro personality—no coding required.
 tags: [indieweb, guide, retro]
 category: reference
-featuredImage: https://picsum.photos/800/400?random=12
 ---
 
 Welcome! This post explains what the IndieWeb is in simple terms and shows how to add nostalgic personality (think MySpace/GeoCities) to your site—while keeping it fast and accessible.

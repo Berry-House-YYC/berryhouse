@@ -1,8 +1,8 @@
 ---
 layout: layouts/post.njk
+author: Brennan Kenneth Brown
 title: Fixing Tags, Categories, and RSS in Our Eleventy Blog
 subtitle: What broke, why it broke, and how we fixed it
-author: {{ site.author }}
 date: 2025-08-19
 description: A quick write-up covering three issues—/tags 404s, empty /categories, and a 404 /feed.xml—and how we resolved them with Eleventy collections and a small filter.
 tags:

@@ -1,5 +1,6 @@
 ---
 layout: layouts/post.njk
+author: Brennan Kenneth Brown
 permalink: "/blog/guide-to-making-it-as-an-indie-creator/"
 title: "Guide to Making It as an Indie Creator"
 date: 2025-08-19
@@ -7,6 +8,8 @@ description: Practical steps to grow your audience, accept support, and keep you
 tags: [guide, indieweb, meta]
 category: reference
 featuredImage: /assets/og-default.png
+featuredImageAlt: >-
+  Berry House branded preview card
 ---
 
 Sustainable indie creation = consistent publishing + simple systems for connection and support. This guide shows how to ship regularly, invite readers into your world, and make it easy for fans to support you—using what's already in this starter.
@@ -54,7 +57,7 @@ The `Contact` page (`src/contact.njk`) ships with a simple form and a note to co
 
 ## 3) Donations & Sponsorships (Fuel the work)
 
-Configure three common options in `src/_data/site.json` under `donate`. The template renders buttons on `/donate/` and links from posts.
+Configure three common options in `src/_data/site.json` under `donate`. The template renders buttons on `/support/` and links from posts.
 
 ```json
 {
@@ -73,7 +76,7 @@ Configure three common options in `src/_data/site.json` under `donate`. The temp
 - GitHub Sponsors: recurring sponsorships at `https://github.com/sponsors/<name>`
 
 Tips:
-- Link to `/donate/` in your post footers (already present) and About page.
+- Link to `/support/` in your post footers (already present) and About page.
 - Share what support unlocks (hosting costs, time to write, etc.).
 
 ## 4) Social proof without platforms owning you

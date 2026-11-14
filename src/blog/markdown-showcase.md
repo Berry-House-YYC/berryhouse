@@ -6,17 +6,15 @@ author: Brennan Kenneth Brown
 date: 2025-08-14
 description: Complete demonstration of markdown syntax including headers, lists, code blocks, tables, and more.
 tags: [markdown, guide, reference]
-featuredImage: https://picsum.photos/800/400?random=1
 category: reference
 ---
-
-# Markdown Syntax Showcase
 
 This post demonstrates all the markdown features supported by this blog template.
 
 ## Headers
 
-# H1 Header
+The page title is the only H1. In post content, start with H2:
+
 ## H2 Header  
 ### H3 Header
 #### H4 Header
@@ -66,7 +64,7 @@ This post demonstrates all the markdown features supported by this blog template
 
 [Link with title](https://indieweb.org "IndieWeb Homepage")
 
-![Sample Image](https://picsum.photos/600/300?random=2 "Random placeholder image")
+![Berry House branded preview card](/assets/og-default.png "Sample local image")
 
 ## Code Blocks
 

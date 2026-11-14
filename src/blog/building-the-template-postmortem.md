@@ -7,8 +7,10 @@ date: 2025-08-18
 description: A deep-dive into making a production-ready Eleventy blog template with robust E2E tests, accessibility, and clean UI patterns.
 tags: [eleventy, testing, accessibility, indieweb, jamstack]
 category: engineering
-image: /screenshot.png
-featuredImage: /screenshot.png
+image: /assets/screenshots/screenshot.png
+featuredImage: /assets/screenshots/screenshot.png
+featuredImageAlt: >-
+  Screenshot of the Berry House website homepage
 ---
 
 This post documents the technical journey of turning a clean Eleventy starter into a robust, reusable blog template with end‑to‑end tests. It highlights where things broke, how they were fixed, and practical advice for building resilient 11ty sites.
