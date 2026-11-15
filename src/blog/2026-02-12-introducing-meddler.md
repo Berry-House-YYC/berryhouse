@@ -4,10 +4,12 @@ title: Introducing Ⓜ️ Meddler
 subtitle: A Medium export converter for the IndieWeb
 author: Brennan Kenneth Brown
 date: 2026-02-12
-description: I created a Medium export converter for the IndieWeb that converts your Medium archive into clean Markdown for Jekyll, Hugo, Eleventy, or Astro.js. Available as both a command line tool, and a web interface.
+description: Meddler converts your Medium archive into clean Markdown for Jekyll, Hugo, Eleventy, or Astro, with both a command-line tool and a web interface.
 tags: [indieweb, medium, open-source, static-site-generators, web-development]
 category: projects
 featuredImage: /assets/blog/meddler.jpg
+featuredImageAlt: >-
+  Illustration for Meddler showing Medium exports converted to Markdown for Hugo, Eleventy, and other IndieWeb tools
 ---
 
 Two of the best features of Medium are the fact you can [export your email subscribers list](https://medium.com/dancing-elephants-press/how-to-export-your-e-mail-subscribers-from-medium-f55c9f1ef6ab) and [export your entire account, including your writing](https://help.medium.com/hc/en-us/articles/115004745787-Export-your-account-data). Why are these two of the best features? Because this means that, at anytime, you can take both your work and audience to another platform.
@@ -38,13 +40,13 @@ We decided to create two different converters for this project: a command-line t
 
 The site, [https://meddler.fyi](https://meddler.fyi/), runs entirely in the browser. No server, no uploads to third parties, which makes it private and fast. We used our own Medium export (of over 300 stories, ranging from drafts to responses to full articles) to make sure it correctly handled and exported the wide variety of data that Medium gives you.
 
-<img src="/assets/blog/preview-meddler.jpg" alt="Meddler web interface showing the preview of converted Medium posts">
+<img src="/assets/blog/preview-meddler.jpg" width="1600" height="1191" loading="lazy" decoding="async" alt="Meddler web interface showing the preview of converted Medium posts">
 
 When you successfully upload your export .ZIP, you'll see all the data it contains.
 
 Next, the configuration screen gives granular control over how your export is converted. Here's a breakdown of what each section does:
 
-<img src="/assets/blog/config-meddler.jpg" alt="Meddler configuration screen showing format options and settings">
+<img src="/assets/blog/config-meddler.jpg" width="1600" height="2386" loading="lazy" decoding="async" alt="Meddler configuration screen showing format options and settings">
 
 **Format & Target** lets you choose your static site generator (Hugo, Eleventy, Jekyll, Astro, or Generic) and front matter format (YAML, TOML, or JSON). Selecting a target automatically applies sensible defaults. For example, choosing Hugo switches front matter to TOML and enables shortcodes for embeds. You can also choose output format: Markdown (the default), cleaned HTML, or structured JSON.
 
@@ -71,7 +73,7 @@ Medium's export includes far more than just your posts. Meddler can extract and 
 
 As you change settings, you can click "Show live preview" to see exactly what your converted Markdown will look like, front matter and all, updating in real time.
 
-<img src="/assets/blog/export-meddler.jpg" alt="Meddler export screen showing download progress and conversion log">
+<img src="/assets/blog/export-meddler.jpg" width="1600" height="1005" loading="lazy" decoding="async" alt="Meddler export screen showing download progress and conversion log">
 
 You'll get a helpful log explaining what's going on as the converter runs. It shows you each phase: converting posts, downloading images (with a progress bar), processing supplementary data, and finally zipping everything up.
 
@@ -181,7 +183,7 @@ Since then, we've seen many platforms rise and fall. We've stayed on Medium beca
 
 So, please don't get us wrong. We're not making this tool because we want to leave Medium, or we think you ought to leave. Rather, we're making it so you have the ability to have your own your work. [Publish on your own site](https://indieweb.org/POSSE), syndicate elsewhere.
 
-We also now post our articles to our own site, [🔆 Brennan.Day](https://brennan.day/) (with the added benefit of not being paywalled), an independent publication built with [11ty](https://en.wikipedia.org/wiki/Eleventy_(software)), and we really think everyone should have their own website that they make from scratch.
+We also now post our articles to our own site, [🔆 Brennan.Day](https://brennan.day/) (with the added benefit of not being paywalled), an independent publication built with [11ty](https://en.wikipedia.org/wiki/Eleventy_%28software%29), and we really think everyone should have their own website that they make from scratch.
 
 The IndieWeb is becoming more accessible than ever, and gives you freedom and flexibility (and fun!) that no social media platform can. If you miss what the Internet used to be, this is how we reclaim it. The more of us that migrate away from corporate, privacy-hostile platforms and services, the less of a chokehold they'll have on the Internet as a whole. You can read ["The Absolute Beginner's Guide to the IndieWeb for Writers and Non-Coders"](https://blog.brennanbrown.ca/the-absolute-beginners-guide-to-the-indieweb-for-writers-and-non-coders-477ff43b9f3c) to see more about that.
 

@@ -4,10 +4,12 @@ title: Announcing Three New Free JAMstack Blogging Themes
 subtitle: Giving people a place to call their own on the internet
 author: Brennan Kenneth Brown
 date: 2026-02-08
-description: "I've spent the last few weeks working on three new free themes for IndieWeb blogging: Indiepaper, Newsprint, and brennan.jp.net, all of which centre around giving people a place to call their own on the internet."
+description: "Three new free IndieWeb blogging themes: Indiepaper, Newsprint, and brennan.jp.net, each giving people a place to call their own on the internet."
 tags: [web-development, indieweb, jamstack, open-source, blog-themes]
 category: projects
 featuredImage: /assets/blog/new-themes.jpg
+featuredImageAlt: >-
+  Screenshots of the Indiepaper, Newsprint, and brennan.jp.net blog themes
 ---
 
 Ask anybody on the IndieWeb what they think about blogging, and you'll most likely get a rather passionate, long-winded answer. [I'm no different](https://blog.brennanbrown.ca/the-dying-art-of-having-something-to-say-68f4e77d09fc0). I started getting into web development over a decade ago with Jekyll and the announcement of Ghost when I was still in high school.
@@ -26,7 +28,7 @@ With all that out of the way, let's actually get to the themes!
 
 ## 📰 Indiepaper
 
-<img src="/assets/blog/indiepaper-screenshot.jpg" alt="Indiepaper theme screenshot showing a minimalist brutalist blog design">
+<img src="/assets/blog/indiepaper-screenshot.jpg" width="1600" height="905" loading="lazy" decoding="async" alt="Indiepaper theme screenshot showing a minimalist brutalist blog design">
 
 **Platform:** Hugo  
 **Philosophy:** Smolweb compliance meets brutalist design  
@@ -47,7 +49,7 @@ As somebody who also *loves* Garamond, I decided to use Old Style fonts for the 
 
 ## 🗞️ Newsprint
 
-<img src="/assets/blog/newsprint-screenshot.jpg" alt="Newsprint theme screenshot showing a newspaper-style blog layout">
+<img src="/assets/blog/newsprint-screenshot.jpg" width="1600" height="1276" loading="lazy" decoding="async" alt="Newsprint theme screenshot showing a newspaper-style blog layout">
 
 **Platform:** Eleventy (11ty)  
 **Philosophy:** Newsletter-first publication meets classic newspaper design  
@@ -66,7 +68,7 @@ Articles use a front matter system including title, subtitle (deck), publication
 
 ## 🎋 brennan.jp.net
 
-<img src="/assets/blog/brennanjpnet-screenshot.jpg" alt="brennan.jp.net theme screenshot showing colorful Japanese web design aesthetic">
+<img src="/assets/blog/brennanjpnet-screenshot.jpg" width="1600" height="884" loading="lazy" decoding="async" alt="brennan.jp.net theme screenshot showing colorful Japanese web design aesthetic">
 
 **Platform:** Hugo  
 **Philosophy:** Japanese web design with vibrant colours and dense information layout while remaining accessible and modern  
