@@ -7,20 +7,20 @@ date: 2025-12-26
 description: How do you find your people, and your community within your local city? Calgary Groups is a searchable directory of grassroots organizations in Calgary.
 tags: [projects, directory, grassroots, Calgary]
 category: projects
-featuredImage: https://raw.githubusercontent.com/Berry-House-YYC/calgarygroups/refs/heads/main/src/assets/screenshot.png
+featuredImage: /assets/blog/calgary-groups.png
+featuredImageAlt: >-
+  Screenshot of the Calgary Groups website
 ---
 
 I've lived in Calgary nearly my entire life. For twenty years I’ve personally been trying to figure out where I belong in this city. And I mean that literally. What groups exist and who’s organizing around the things I care about? 
 
 The ideal would be to be able to easily find places and groups where I could volunteer, learn, protest, create, or really just sit in a room of people who get it. You know?
 
-Anytime I *was* lucky enough to find something, like a book club or community garden, it felt as though I stumbled onto something secret. Menionted in passing at a party. A sun-bleached poster at a coffee shop. Tagged haphazardly on an Instagram post. A Reddit thread from three years ago with broken links. This shouldn’t be so difficult, should it?
+Anytime I *was* lucky enough to find something, like a book club or community garden, it felt as though I stumbled onto something secret. Mentioned in passing at a party. A sun-bleached poster at a coffee shop. Tagged haphazardly on an Instagram post. A Reddit thread from three years ago with broken links. This shouldn’t be so difficult, should it?
 
 Calgary, for all it's faults, is an incredibly kind city. It has community, the city has people organizing and building. People creating and show up for each other. But information lives scattered across bios and pages and newsletters, or just word-of-mouth. 
 
 If you’re not already connected, and especially if you’re new to the city, finding your people requires a lot of labour on your end. We got tired of drawing a map, so we built something a little more robust. 
-
-# Introducing Calgary Groups
 
 **[Calgary Groups](https://calgarygroups.ca/)** is a free, searchable directory of over +150 grassroots organizations, clubs, activist groups, and community initiatives in Calgary.
 We didn't make this trying to be a flashy social network. It's just a simple, durable index. A public resource helping people find where they belong.
@@ -31,11 +31,11 @@ You can search and filter by:
 * **Meeting format** (In-person, Online, Hybrid)
 * **Location** (by quadrant or city-wide)
 
-Every listing includes contact information, a description, and links to websites and social media. It's built to be fast, accessible, and usable on any device. And because the entire directory lives as plain text files in a [public GitHub repository](https://github.com/berryhouse-ca/calgary-groups), it's transparent and editable. Not locked inside any platform.
+Every listing includes contact information, a description, and links to websites and social media. It's built to be fast, accessible, and usable on any device. And because the entire directory lives as plain text files in a [public GitHub repository](https://github.com/Berry-House-YYC/calgarygroups), it's transparent and editable. Not locked inside any platform.
 
 ## Why This Matters
 
-When I tried to start my own community, [Write Club](https://writeclub.ca/) at Mount Royal University three years ago, one of the hardest parts was being *findable*. We'd post on Instagram, put up posters, send emails. But unless you were already in our network or someone told you directly, how would you know we existed? The same goes for so many groups I've encountered:
+When I tried to start my own community, Write Club at Mount Royal University three years ago, one of the hardest parts was being *findable*. We'd post on Instagram, put up posters, send emails. But unless you were already in our network or someone told you directly, how would you know we existed? The same goes for so many groups I've encountered:
 
 * The **Lavender Club YYC**, creating sober social spaces for lesbian and sapphic women
 * **Street Cats YYC**, doing harm reduction outreach with compassion and dignity
@@ -91,7 +91,7 @@ We operate on a dual mission: standard rates for corporate clients fund pro-bono
 
 If you need a website, help with content strategy, or just want to talk about the future of the independent web, [reach out](mailto:hi@berryhouse.ca). I'd love to hear from you.
 
-# A Note of Thanks
+## A Note of Thanks
 
 This project wouldn't exist without **Yvonne Berger**, who did the incredible, painstaking work of curating and organizing these 155 listings. Building the directory was the easy part. Finding, researching, and categorizing every group? That's the real work. Thank you, Yvonne.
 

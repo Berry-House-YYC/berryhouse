@@ -4,11 +4,8 @@ title: 'Announcing Fanfiction.lol: A Manifesto on Human Creativity and AO3'
 author: Brennan Kenneth Brown
 date: '2026-05-30'
 description: >-
-  I deployed my own AO3 fork called fanfiction.lol, an independent fanfiction
-  archive with no invite queue, fandom-agnostic moderation, and expanded content
-  warnings. A manifesto on why fan communities deserve free infrastructure, the
-  history of transformative works from Virgil to AO3, and the challenges of
-  running a volunteer-powered archive at scale.
+  I deployed fanfiction.lol, an independent AO3 fork with no invite queue,
+  fandom-agnostic moderation, and expanded content warnings.
 tags:
   - indieweb
   - technical
@@ -41,7 +38,7 @@ The answer was an unhesitating yes.
 
 I've been writing my entire life, and have written a lot already about how I believe writing is sacred, even going as far as to proclaim it [is literal magic](https://brennan.day/storytelling-part-two-the-literal-magic-of-writing/). Writing is how we process the world and relieve some of that constant flooding of our minds. It's how we figure out our identity until something fits. Writing is good medicine.
 
-And [fandom](https://blog.brennanbrown.ca/fandom-is-awesome-furries-are-awesome-bronies-are-awesome-cringe-is-awesome-fuck-you-1c7b5558457b?sk=18dabe2ea92ddb5165fd718ce85960c4) in particular is where a lot of that writing lives. The history of [transformative works](https://fanlore.org/wiki/Fanworks) is much longer than most people assume. 
+And [fandom](https://blog.brennanbrown.ca/fandom-is-awesome-furries-are-awesome-bronies-are-awesome-cringe-is-awesome-fuck-you-1c7b5558457b) in particular is where a lot of that writing lives. The history of [transformative works](https://fanlore.org/wiki/Fanworks) is much longer than most people assume.
 
 Virgil wrote *The Aeneid* as an expansion of Homer, Dante planted his self-insert and contemporaries in Hell, Shakespeare himself [recycled plots](https://www.thedailystar.net/daily-star-books/news/exploring-the-transformative-power-fanfiction-3371596) from Holinshed and Ovid with creative abandon. People have always extended or deconstructed stories. Always have yearned for a rewritten ending or to give a voice to a background character. You see, the practice of taking a story that matters to you and doing something new with it is as old as storytelling itself.
 
@@ -79,7 +76,7 @@ What does that mean in practice?
 
 I have not been actively involved in fandom spaces since I was a teenager. I'm thirty years old now. I approach this with no existing allegiances, no current involvement in any fandom's internal debates, no stake in any ship war or discourse cycle. I understand that some people will read that as disqualifying. But there's a real benefit to bringing fresh eyes somewhere, I think.
 
-But I have been chronically online since Windows 98, and [I've run a writing community before](https://writeclub.ca/about), for three years. I've learned a lot of lessons from that experience, and I understand the dynamics at play.
+But I have been chronically online since Windows 98, and I've run a writing community before, for three years. I've learned a lot of lessons from that experience, and I understand the dynamics at play.
 
 Something else important that I want to note is that multiple owners of AO3 forks have told me that this is a difficult, unforgiving role. That there are a lot of bad-faith entitled people they've had to deal with, and have gotten harassed and stalked simply for operating a fanfiction website. I am not ignorant or naïve to how the Internet and people on it can be, but I do know I can handle it. 
 
