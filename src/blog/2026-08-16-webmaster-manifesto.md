@@ -4,12 +4,8 @@ title: WEBMASTER@ a manifesto for everyone
 author: Brennan Kenneth Brown
 date: '2026-08-16'
 description: >-
-  I'm reclaiming the title of 'webmaster' as the multidisciplinary creator who
-  designs, develops, writes, and advocates for their own corner of the web and
-  will save the world. Tracing the history from 1993 to the present, I argue
-  that anyone can become a webmaster with minimal tools. Webmastery is an act of
-  digital repatriation and human agency against corporate platforms and AI
-  orchestration.
+  I'm reclaiming 'webmaster' as the multidisciplinary creator behind a personal
+  corner of the web. Webmastery is digital repatriation and human agency.
 tags:
   - indieweb
   - manifesto
@@ -151,7 +147,7 @@ You will wrestle with semantic markup to make a page accessible. You will agoniz
 
 This is not a career path, this is a craft. This is the last best multidisciplinary sandbox, both creative and technical, all rendered on an `index.html`.
 
-And **there is no wrong answer.** Serve your website [over the Gemini protocol](https://brennan.day/gemini-gophers-and-fingers-oh-my-alternative-internets-beyond-https/). SSH into [the Tildeverse](https://tildeverse.org/) and build a terminal-based homepage alongside strangers. [Set up a homelab](https://brennan.day/homelab-for-the-beginner-you-can-self-host-your-own-server-on-50-hardware/) in your closet using the old, defunct family computer. There are a million ways to do this. The only wrong answer is sitting on the sidelines believing you don't belong in the arena with us.
+And **there is no wrong answer.** Serve your website [over the Gemini protocol](https://brennan.day/gemini-gophers-and-fingers-oh-my-alternative-internets-beyond-https/). SSH into [the Tildeverse](https://www.tildeverse.org/members/) and build a terminal-based homepage alongside strangers. [Set up a homelab](https://brennan.day/homelab-for-the-beginner-you-can-self-host-your-own-server-on-50-hardware/) in your closet using the old, defunct family computer. There are a million ways to do this. The only wrong answer is sitting on the sidelines believing you don't belong in the arena with us.
 
 ### b. The Last Public Square
 
@@ -240,7 +236,7 @@ Now, go build something.
 
 ### Getting Started
 
-- [Sadness' Webmastery Resources](https://sadgrl.online/webmastery/)
+- [Sadness' Webmastery Resources](https://sadgrl.online/resources/)
 - [32-bit Café Community Resources](https://discourse.32bit.cafe/t/resources-list-for-the-personal-web/49)
 - [IndieWeb: Getting Started](https://indieweb.org/Getting_Started): The step-by-step guide to getting your own site on the IndieWeb, covering domains, hosting, and creating pages
 - [IndieWebify.Me](https://indiewebify.me/): Step-by-step guidance and tools to test and validate your IndieWeb progress
@@ -276,12 +272,12 @@ Now, go build something.
 
 ### Building
 
-- [Sadgrl's 88x31 Button Maker](https://sadgrl.online/projects/88x31-button-maker): Create your own classic web button
+- [Sadgrl's 88x31 Button Maker](https://codepen.io/sadness97/full/YPXMmve): Create your own classic web button
 - [Hekate's 88x31 Button Maker](https://hekate2.github.io/buttonmaker/): Another excellent button generator
 - [IndieWeb's 88x31 page](https://indieweb.org/88x31): More generators plus how to hand-code your own buttons
 - [Dither It](https://ditherit.com/): Make dithered images for a retro aesthetic
 - [JS Paint](https://jspaint.app/): Classic MS Paint in your browser
-- [JummBox](https://jummbus.bitbucket.io/): Chiptune-style music program for the browser
+- [JummBox](https://jummb.us/): Chiptune-style music program for the browser
 - [Online Color Picker](https://coolors.co/): Tools for choosing and testing color palettes
 - [Josh W. Comeau: CSS Interactive Guide to Grid](https://www.joshwcomeau.com/css/interactive-guide-to-grid/): An excellent interactive CSS Grid tutorial
 
@@ -291,21 +287,21 @@ Now, go build something.
 - [Brisray's Webring List](https://brisray.com/web/webring-list.htm): A hand-verified list of currently working webrings
 - [32-Bit Cafe Webring Directory](https://discourse.32bit.cafe/t/32-bit-cafe-webring-directory/2835): Active webrings created by 32-Bit Cafe members
 - [MelonLand Surf Club](https://melonland.net/surf-club): An active webring with over 1,500 sites
-- [The Smallweb Subway](https://smallweb.subway.land/): A subway-style network of webrings mapping themed communities
+- [The Smallweb Subway](https://gusbus.space/smallweb-subway/): A subway-style network of webrings mapping themed communities
 - [XXIIVV Webring](https://webring.xxiivv.com/): An open-source initiative fostering independent personal websites
 - [Fediring](https://fediring.net/): A webring for the Fediverse
 - [A11y Webring](https://a11y-webring.club/): A webring focused on accessibility
 - [Low Tech Webring Directory](https://emreed.net/LowTech_Directory.html): A directory of low-tech webrings
 - [Fandom Webring](https://fandomr.ing/): A general fandom webring
 - [Transing the Internet](https://transring.neocities.org/): A trans webring with a small Discord community
-- [HandCraftedWeb.eu](https://handcraftedweb.eu/): A curated, decentralized directory and webring for the "Human Web"
+- [HandCraftedWeb.eu](https://andreiclinciu.net/handcraftedweb/): A curated, decentralized directory and webring for the "Human Web"
 
 ### Manifestos
 
 - [Yesterweb's Collection of Web Manifestos](https://yesterweb.org/#appendix-i): An excellent collection of manifestos written by others.
 	- [The Yesterweb Zine](https://yesterweb.org/zine/): collaborative zine that ran from Aug 2021 to Jan 2023
-    - [Issue 00, "The Old Web"](https://zine.yesterweb.org/issue-00/)
-    - [Issue 02, "Websites as an Act of Creativity"](https://zine.yesterweb.org/issue-02/)
+    - [Issue 00, "The Old Web"](https://yesterweb.org/zine/)
+    - [Issue 02, "Websites as an Act of Creativity"](https://yesterweb.org/zine/)
 - [IndieWeb's "Why" page](https://indieweb.org/Why): Another list of personal-site manifestos from 1997 to 2026
 - [Melonking's Manifesto](https://melonking.net/melon?z=/thoughts/manifesto)
 - [A Quiet Manifesto](https://ficd.sh/): On text, tech, caring, the importance of existing, and cave paintings

@@ -4,9 +4,11 @@ title: Berry House is Open for Business 🍓
 subtitle: Building a humane corner of the internet—one accessible site at a time
 author: Brennan Kenneth Brown
 date: 2025-11-01
-description: After months of planning and building, Berry House is officially open. We're here to help independent creators, nonprofits, and small teams build fast, accessible websites while offering pro bono support to marginalized communities.
+description: Berry House is open, helping independent creators and nonprofits build fast, accessible websites, with pro bono support for marginalized communities.
 tags: [announcements, berry-house, indieweb, jamstack]
-featuredImage: https://images.unsplash.com/photo-1519180392711-496e450edf6a?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=1740
+featuredImage: /assets/blog/strawberries.jpg
+featuredImageAlt: >-
+  Strawberries growing on hanging vines
 category: announcements
 ---
 
@@ -110,7 +112,7 @@ This is just the beginning. In the coming weeks and months, you can expect:
 - **Open-source tools** to help you build your own independent web presence
 - **Community resources** including templates, guides, and workshops
 
-I'm also continuing my work with [Write Club](https://writeclub.ca/)—now as Founder rather than President—and maintaining my open-source themes and tools.
+I'm also continuing my work with Write Club—now as Founder rather than President—and maintaining my open-source themes and tools.
 
 ## Let's Build Something That Lasts
 

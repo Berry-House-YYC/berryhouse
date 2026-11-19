@@ -4,9 +4,11 @@ title: We're Seeking a Brand Designer for Berry House
 subtitle: Help us create a visual identity that reflects our values-driven approach
 author: Brennan Kenneth Brown
 date: 2025-09-09
-description: Berry House is looking for a talented brand designer to collaborate on our complete visual identity—from logo to brand guidelines. Join us in building something meaningful.
+description: Berry House is looking for a brand designer to collaborate on our complete visual identity, from logo to brand guidelines.
 tags: [collaboration, design, branding, announcements]
-featuredImage: https://cdn.pixabay.com/photo/2019/12/12/14/34/help-4690879_960_720.jpg
+featuredImage: /assets/blog/help-this-way.jpg
+featuredImageAlt: >-
+  A green sign reading Help This Way
 category: announcements
 ---
 
@@ -147,7 +149,7 @@ If this resonates with you, we'd love to hear from you. Please send us:
 4. **Timeline availability** — When could you potentially start?
 5. **Budget expectations** — What's your typical range for this scope of work?
 
-**Email us at: [mail@berryhouse.ca](mailto:mail@berryhouse.ca)**
+**Email us at: [hi@berryhouse.ca](mailto:hi@berryhouse.ca)**
 
 ## Questions We're Happy to Answer
 
@@ -172,4 +174,4 @@ We particularly welcome applications from designers who are:
 
 Ready to help us build something special? We can't wait to see what we might create together.
 
-**Reach out: [mail@berryhouse.ca](mailto:mail@berryhouse.ca)**
+**Reach out: [hi@berryhouse.ca](mailto:hi@berryhouse.ca)**
