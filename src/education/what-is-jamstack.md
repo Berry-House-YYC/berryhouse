@@ -39,7 +39,7 @@ permalink: /education/what-is-jamstack/
     <li><strong>Generators:</strong> <a href="https://www.11ty.dev/">Eleventy</a>, <a href="https://gohugo.io/">Hugo</a></li>
     <li><strong>Styling:</strong> <a href="https://tailwindcss.com/">Tailwind CSS</a></li>
     <li><strong>Hosting/CDN:</strong> <a href="https://www.netlify.com/">Netlify</a>, <a href="https://vercel.com/">Vercel</a></li>
-    <li><strong>CMS (optional):</strong> <a href="https://www.netlifycms.org/">Netlify CMS</a>, <a href="https://decapcms.org/">Decap</a>, <a href="https://www.sanity.io/">Sanity</a></li>
+    <li><strong>CMS (optional):</strong> <a href="https://decapcms.org/">Decap CMS</a> (formerly Netlify CMS), <a href="https://www.sanity.io/">Sanity</a></li>
   </ul>
 
   <h2>Deploying</h2>
