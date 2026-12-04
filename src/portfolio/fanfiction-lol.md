@@ -1,19 +1,19 @@
 ---
 layout: layouts/portfolio.njk
 title: fanfiction.lol — Independent Fan Archive
-description: A small, independent archive of fanworks and original works, forked from Archive of Our Own and built for joy, positivity, and marginalized voices.
+description: >-
+  A small, independent archive of fanworks and original works, forked from
+  Archive of Our Own and built for joy, positivity, and marginalized voices.
 links:
-  repo: https://source.tube/brennan/fanfiction.lol
-  demo: https://fanfiction.lol
+  repo: 'https://source.tube/brennan/fanfiction.lol'
+  demo: 'https://fanfiction.lol'
 tech:
   - Ruby
   - HTML
   - CSS
   - Shell
-docsDescription: "A small, independent archive of fanworks and original works, forked from Archive of Our Own. It is meant to be fun, low-stakes, and centre marginalized voices and identities in fandom."
-docsTechnologies: "Ruby on Rails, Docker, Elasticsearch, Redis, MariaDB, HTML, CSS"
+order: 20
 ---
-
 Highlights:
 
 - 230+ fandoms, 300+ users, and 400+ works in active development

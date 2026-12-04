@@ -1,18 +1,19 @@
 ---
 layout: layouts/portfolio.njk
 title: Brennan Brown — CV / Resume
-description: A web-based CV and resume for Brennan Kenneth Brown, a Queer Métis author, web developer, and community builder.
+description: >-
+  A web-based CV and resume for Brennan Kenneth Brown, a Queer Red River Métis author, web
+  developer, and community builder.
 links:
-  demo: https://cv.brennanbrown.ca
+  demo: 'https://cv.brennanbrown.ca'
+  repo: 'https://gitlab.com/brennankbrown/cv'
 tech:
   - Eleventy
   - HTML
   - CSS
   - JavaScript
-docsDescription: "A web-based CV and resume for Brennan Kenneth Brown, a Queer Métis author, web developer, and community builder based in Calgary, Alberta."
-docsTechnologies: "Eleventy, HTML, CSS, JavaScript"
+order: 40
 ---
-
 Highlights:
 
 - Portfolio of professional experience in web development, writing, and community education

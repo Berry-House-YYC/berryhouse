@@ -1,20 +1,20 @@
 ---
 layout: layouts/portfolio.njk
 title: brennan.jp.net
-description: A Japanese web design-inspired Hugo theme with vibrant colors and dense information layouts.
+description: >-
+  A Japanese web design-inspired Hugo theme with vibrant colors and dense
+  information layouts.
 links:
-  repo: https://github.com/brennanbrown/brennan.jp.net
-  demo: https://brennan.jp.net
+  repo: 'https://github.com/brennanbrown/brennan.jp.net'
+  demo: 'https://brennan.jp.net'
 tech:
   - Hugo
   - HTML5
   - CSS3
   - JavaScript
   - Japanese Typography
-docsDescription: "A Hugo theme inspired by Japanese web design aesthetics from the 1990s-2010s. Features vibrant colors, dense information layouts, and retro web elements while maintaining modern accessibility standards."
-docsTechnologies: "Hugo, HTML5, CSS3, JavaScript, Japanese Typography"
+order: 200
 ---
-
 A playful Hugo theme inspired by Japanese web design aesthetics. brennan.jp.net recreates the compact, text-heavy, colorful style of traditional Japanese websites while maintaining modern accessibility and performance standards.
 
 Key features:
