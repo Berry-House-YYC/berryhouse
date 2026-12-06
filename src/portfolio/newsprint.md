@@ -1,10 +1,12 @@
 ---
 layout: layouts/portfolio.njk
 title: Newsprint
-description: A newsletter-first Eleventy theme with traditional newspaper aesthetics and multi-column layouts.
+description: >-
+  A newsletter-first Eleventy theme with traditional newspaper aesthetics and
+  multi-column layouts.
 links:
-  repo: https://github.com/brennanbrown/newsprint
-  demo: https://newsprint.netlify.app
+  repo: 'https://github.com/brennanbrown/newsprint'
+  demo: 'https://newsprint.netlify.app'
 tech:
   - Eleventy (11ty)
   - Tailwind CSS
@@ -12,10 +14,8 @@ tech:
   - CSS3
   - JavaScript
   - RSS
-docsDescription: "A newspaper-inspired blog theme for Eleventy that combines traditional publication aesthetics with modern web standards. Features multi-column layouts, masthead design, drop caps, and comprehensive RSS feeds."
-docsTechnologies: "Eleventy (11ty), Tailwind CSS, HTML5, CSS3, JavaScript, RSS"
+order: 170
 ---
-
 A newspaper-inspired blog theme that brings the classic publication experience to the web. Newsprint combines traditional typography and layout with modern web standards for serious publishers.
 
 Key features:
