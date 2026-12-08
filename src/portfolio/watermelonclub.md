@@ -1,10 +1,12 @@
 ---
 layout: layouts/portfolio.njk
 title: WatermelonClub — Accessible Solidarity Resources
-description: Joyful, accessible Palestine solidarity resources for Canadian students. Learn, organize, take action. Start your own Watermelon Club today!
+description: >-
+  Joyful, accessible Palestine solidarity resources for Canadian students.
+  Learn, organize, take action. Start your own Watermelon Club today!
 links:
-  repo: https://github.com/brennanbrown/WatermelonClub
-  demo: https://watermelonclub.org
+  repo: 'https://github.com/brennanbrown/WatermelonClub'
+  demo: 'https://watermelonclub.org'
 tech:
   - Jekyll
   - HTML
@@ -12,10 +14,8 @@ tech:
   - Accessibility (WCAG)
   - JavaScript
   - Dark Mode
-docsDescription: "Joyful and accessible Palestine solidarity resources for Canadian students. Learn, organize, take action. Security-first guidance, comprehensive resources, and campus-focused organizing."
-docsTechnologies: "Jekyll, HTML, CSS, Accessibility, JavaScript, Dark Mode"
+order: 140
 ---
-
 Highlights:
 
 - Beautiful watermelon-themed design with dark mode and animations

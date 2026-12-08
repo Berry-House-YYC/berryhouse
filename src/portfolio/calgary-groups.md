@@ -1,10 +1,12 @@
 ---
 layout: layouts/portfolio.njk
 title: Calgary Groups
-description: A searchable directory of grassroots organizations, clubs, activist groups, and community initiatives in Calgary.
+description: >-
+  A searchable directory of grassroots organizations, clubs, activist groups,
+  and community initiatives in Calgary.
 links:
-  repo: https://github.com/berryhouse-ca/calgary-groups
-  demo: https://calgarygroups.ca
+  repo: 'https://github.com/Berry-House-YYC/calgarygroups'
+  demo: 'https://calgarygroups.ca'
 tech:
   - Eleventy (11ty)
   - Tailwind CSS
@@ -13,10 +15,8 @@ tech:
   - Markdown
   - Netlify
   - PWA
-docsDescription: "A centralized, searchable directory designed to help Calgarians discover and connect with local organizations. Features advanced search & filtering, responsive design, dark mode, and PWA capabilities."
-docsTechnologies: "Eleventy (11ty), Tailwind CSS, Alpine.js, JavaScript, Markdown, Netlify, PWA"
+order: 10
 ---
-
 A free, searchable directory of over 150 grassroots organizations, clubs, activist groups, and community initiatives in Calgary. Built to help people find their community and connect with local organizing efforts.
 
 Key features:
