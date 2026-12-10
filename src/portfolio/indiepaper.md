@@ -1,20 +1,20 @@
 ---
 layout: layouts/portfolio.njk
 title: Indiepaper
-description: A minimalist brutalist blog theme for Hugo with smolweb compliance and microformats2 support.
+description: >-
+  A minimalist brutalist blog theme for Hugo with smolweb compliance and
+  microformats2 support.
 links:
-  repo: https://github.com/brennanbrown/indiepaper
-  demo: https://indiepaper.netlify.app
+  repo: 'https://github.com/brennanbrown/indiepaper'
+  demo: 'https://indiepaper.netlify.app'
 tech:
   - Hugo
   - HTML5
   - CSS3
   - Microformats2
   - Modern Font Stacks
-docsDescription: "A minimalist brutalist blog theme for Hugo that embraces smolweb principles. Features microformats2 support, no external dependencies, and a greyscale aesthetic. Built for writers who value speed, accessibility, and ownership."
-docsTechnologies: "Hugo, HTML5, CSS3, Microformats2, Modern Font Stacks"
+order: 180
 ---
-
 A minimalist brutalist blog theme that puts content first. Indiepaper embraces the smolweb philosophy with no external fonts, JavaScript, or CSS frameworks—just clean, fast, and accessible HTML.
 
 Key features:

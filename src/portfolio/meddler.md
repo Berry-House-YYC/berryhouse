@@ -1,10 +1,12 @@
 ---
 layout: layouts/portfolio.njk
 title: Meddler
-description: A Medium export converter that transforms your Medium archive into clean Markdown for static site generators.
+description: >-
+  A Medium export converter that transforms your Medium archive into clean
+  Markdown for static site generators.
 links:
-  repo: https://github.com/brennanbrown/meddler
-  demo: https://meddler.fyi
+  repo: 'https://github.com/brennanbrown/meddler'
+  demo: 'https://meddler.fyi'
 tech:
   - TypeScript
   - React
@@ -14,10 +16,8 @@ tech:
   - JSZip
   - Cheerio
   - Turndown
-docsDescription: "A Medium export converter that transforms your Medium archive into clean Markdown files for Jekyll, Hugo, Eleventy, or Astro. Available as both a web interface and CLI tool."
-docsTechnologies: "TypeScript, React, Node.js, Vite, Tailwind CSS, JSZip, Cheerio, Turndown"
+order: 90
 ---
-
 A Medium export converter that helps you reclaim your content. Meddler transforms Medium's HTML export into clean, portable Markdown files ready for any static site generator.
 
 Key features:
