@@ -12,11 +12,13 @@ test.describe('Blog Posts', () => {
       expect(count).toBeGreaterThanOrEqual(4);
     }
     
-    // Check for specific posts
-    await expect(page.locator('a:has-text("Hello, World")')).toBeVisible();
-    await expect(page.locator('a:has-text("Markdown Syntax Showcase")')).toBeVisible();
-    await expect(page.locator('a:has-text("Building for the Independent Web")')).toBeVisible();
-    await expect(page.locator('a:has-text("Weekend Project")')).toBeVisible();
+    // The first page is paginated; older fixture posts move to later pages as new posts are published.
+    const postLinks = page.locator('.h-entry a[href^="/blog/"]');
+    expect(await postLinks.count()).toBeGreaterThanOrEqual(10);
+    await expect(postLinks.first()).toBeVisible();
+
+    await page.goto('/blog/page/2/');
+    expect(await page.locator('.h-entry').count()).toBeGreaterThanOrEqual(1);
   });
 
   test('individual blog posts load correctly', async ({ page }) => {
@@ -54,11 +56,11 @@ test.describe('Blog Posts', () => {
     await expect(page.locator('blockquote').first()).toBeVisible();
     
     // Check images
-    await expect(page.locator('img[alt="Sample Image"]')).toBeVisible();
+    await expect(page.locator('img[alt="Berry House branded preview card"]')).toBeVisible();
   });
 
   test('blog posts have proper metadata', async ({ page }) => {
-    await page.goto('/blog/building-indie-web/');
+    await page.goto('/blog/berry-house-is-open/');
     
     // Check microformats
     await expect(page.locator('.h-entry')).toBeVisible();
