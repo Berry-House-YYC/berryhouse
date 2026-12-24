@@ -1,311 +1,217 @@
-# IndieWeb Blog Starter – Guide for Non‑Technical Creators
+# Berry House Production Guide
 
-This guide helps you publish quickly, understand the IndieWeb, and customize your site’s vibe (including fun retro touches) without needing to be a developer.
+This guide covers routine content and maintenance work for the production Berry House website. It is not a starter-template setup guide; inherited generic starter documentation is preserved in `_archive/starter-docs-2026-12-29/`.
 
----
+## Before You Start
 
-## 1) What this is
+Use current Node.js 24 LTS or Node.js 26+, then install dependencies from the lockfile:
 
-- Your own blog you control. No algorithm, no lock‑in.
-- Write posts in plain text (Markdown).
-- Deploy to the open web with one click.
-
-If you can edit a text file, you can publish.
-
----
-
-## 2) The absolute minimum to publish
-
-1. Open `src/_data/site.json` and change:
-   - `name`, `author`, `email`, `url`
-2. Start the site locally:
-   ```bash
-   npm install
-   npm run dev
-   ```
-3. Write your first post:
-   - Duplicate any file in `src/blog/` and edit the front matter at the top:
-     ```yaml
-     ---
-     layout: layouts/post.njk
-     title: My First Post
-     description: What this site is about
-     date: 2025-01-01
-     tags: [intro]
-     category: announcements
-     ---
-     ```
-   - Then write your content below the `---` line in normal text.
-4. Deploy (when ready):
-   ```bash
-   npm run build
-   ```
-   Upload the `_site/` folder to your host or use Netlify.
-
----
-
-## 3) Absolute beginner: tiny HTML/CSS primer (10 minutes)
-
-You’ll see two kinds of files:
-
-- `.md` (Markdown): easy writing format. `**bold**`, `*italic*`, links like `[text](https://example.com)`.
-- `.njk` (templates): page shells you rarely need to touch.
-
-Tiny HTML you might copy/paste:
-
-```html
-<h2>My heading</h2>
-<p>One short paragraph. <a href="https://example.com">A link</a>.</p>
+```bash
+npm ci
 ```
 
-Tiny CSS you might copy/paste (in `src/assets/css/tailwind.css`):
+Useful commands:
 
-```css
-.note {
-  background: #fffbeb; /* soft yellow */
-  border-left: 4px solid #f59e0b; /* amber */
-  padding: 0.75rem 1rem;
-}
+```bash
+npm run dev          # local server and CSS watcher
+npm run build        # production build
+npm test             # build, static validation, and browser tests
+npm run test:build   # static generated-output validation only
+npm run test:e2e     # Playwright browser tests only
 ```
 
-Then use it in Markdown by adding raw HTML:
+The production output directory is `_site/`. Do not edit files there directly; they are regenerated.
 
-```md
-<div class="note">This is a friendly callout box.</div>
-```
+## Adding a Blog Post
 
-You don’t need to learn everything. Copy, paste, tweak one thing at a time.
+Create a Markdown file in `src/blog/`. Use this front matter shape:
 
-Resources:
-- Markdown basics: https://www.markdownguide.org/basic-syntax/
-- Learn HTML (MDN): https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content
-- Learn CSS (MDN): https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics
-
+```yaml
 ---
-
-## 4) The IndieWeb in plain language
-
-- IndieWeb is a people‑first approach to publishing.
-- You own your domain and content.
-- Your site speaks “microformats” so other sites can understand posts.
-- Webmentions let other sites reply/like/bookmark your posts—across the web.
-
-Minimum IndieWeb setup:
-- Set `site.url` in `src/_data/site.json` (your domain).
-- Optional webmentions: create an account on webmention.io and add to `site.json`:
-  ```json
-  "webmentions": { "enabled": true, "domain": "yourdomain.com" }
-  ```
-- Your posts already include h‑entry microformats. Nothing else to do.
-
-Resources:
-- IndieWeb: Getting Started — https://indieweb.org/Getting_Started
-- IndieWebify Me — https://indiewebify.me/
-- Microformats h-entry — http://microformats.org/wiki/h-entry
-- Microformats h-card — https://microformats.org/wiki/h-card
-- Microformats on MDN — https://developer.mozilla.org/en-US/docs/Web/HTML/microformats
-- Webmention.io — https://webmention.io/
-
+layout: layouts/post.njk
+title: Post title
+subtitle: Optional subtitle
+author: Brennan Kenneth Brown
+date: 2026-12-29
+description: One or two sentences used for metadata, search, and cards.
+tags: [tag-one, tag-two]
+category: announcements
+featuredImage: /assets/blog/example.jpg
+featuredImageAlt: Concise description of the image, or '' if decorative
 ---
-
-## 5) Make it yours (without coding)
-
-- Edit `src/_data/site.json` – this single file controls:
-  - Name, bio, social links, analytics (optional), newsletter (optional)
-- Edit colors and fonts:
-  - Use the “A11y” menu in the header: Dark mode, font size, contrast, system/web fonts
-- Change the homepage text in `src/index.njk` (search for the hero section)
-- Add pages by duplicating a file in `src/` (e.g., `about.njk`) and editing the text
-
-Resources:
-- Eleventy docs — https://www.11ty.dev/docs/
-- Tailwind CSS docs — https://tailwindcss.com/docs
-
----
-
-## 6) Tags, categories, and search
-
-- Add tags: `tags: [thoughts, notes]` → your post appears on `/tags/thoughts/` automatically.
-- Add one category: `category: tutorials` → shows up on `/categories/tutorials/` and the index `/categories/`.
-- Search is automatic—no setup required.
-
-Resources:
-- Eleventy collections (tags) — https://www.11ty.dev/docs/collections/
-
----
-
-## 7) Add badges (fun little labels)
-
-Badges are tiny images that show info (e.g., “Built with Eleventy”, “RSS”). They work anywhere you can put an image/link.
-
-Where to find badges:
-- Shields.io badge builder: https://shields.io/
-- Big list of ready‑made Markdown badges: https://ileriayo.github.io/markdown-badges/
-
-Add a badge to `README.md` (Markdown):
-
-```md
-[![RSS](https://img.shields.io/badge/RSS-Subscribe-orange?style=for-the-badge)](./_site/feed.xml)
 ```
 
-Add a badge to a page (HTML):
+Then write Markdown below the second `---` line.
 
-```html
-<a href="/feed.xml">
-  <img alt="RSS" src="https://img.shields.io/badge/RSS-Subscribe-orange?style=for-the-badge" />
-</a>
-```
+Before publishing, check:
 
-Tip: Change the text and color directly in the Shields.io URL.
+- the date is correct and in `YYYY-MM-DD` form
+- every external link is correct
+- `featuredImage` points at an existing file when present
+- `featuredImageAlt` describes informative images; use an empty string for decorative images rather than generic filler alt text
+- tags use lowercase, hyphenated names
+- the post renders correctly with `npm run dev`
+- `npm test` passes before deployment
 
-Resources:
-- Shields.io — https://shields.io/
-- Markdown Badges list — https://ileriayo.github.io/markdown-badges/
+Dates are rendered in UTC so local builds and Netlify builds produce the same visible date.
 
+## Adding or Updating a Portfolio Entry
+
+Portfolio entries are Markdown files in `src/portfolio/`. They use an explicit editorial `order`, not publication date, to control the portfolio index.
+
+Typical front matter:
+
+```yaml
 ---
-
-## 8) Make it “weird” (retro fun, MySpace/GeoCities vibe)
-
-No code required for these simple tweaks:
-
-- Emoji and ASCII art: add personality to headings and dividers.
-- Use the Style Guide page at `/style/` for color ideas and components you can copy.
-- Add playful copy and sections (e.g., a “Guestbook” page using a webmention list).
-
-Low‑code ideas (copy/paste):
-
-- Custom background image: open `src/assets/css/tailwind.css` and add:
-  ```css
-  .retro-bg {
-    background-image: url('/assets/retro-stars.png');
-    background-size: cover;
-    background-attachment: fixed;
-  }
-  ```
-  Then wrap your content in a div with `class="retro-bg"` in `src/_includes/layouts/base.njk` or any page.
-
-- Animated marquee (accessible flavor):
-  ```html
-  <div role="marquee" aria-label="Scrolling message" class="overflow-hidden whitespace-nowrap py-2">
-    <div class="inline-block animate-[marquee_18s_linear_infinite]">
-      🌟 Welcome to my corner of the open web • Built with love • Be kind on the internet 🌟
-    </div>
-  </div>
-  ```
-  And in `tailwind.css` add a keyframes block:
-  ```css
-  @keyframes marquee {
-    0% { transform: translateX(100%); }
-    100% { transform: translateX(-100%); }
-  }
-  ```
-
-- Pixel/retro font just for headings:
-  - Add a free font file to `src/assets/` and include via CSS, or use the System Fonts toggle for a simpler look.
-
-### Classic 88×31 buttons (old‑school GIF badges)
-
-These tiny 88×31 pixel buttons were everywhere in the 1990s/2000s. They’re a fun way to show your vibe.
-
-- Big gallery: https://cyber.dabamos.de/88x31/
-
-How to add them (simple):
-
-1) Put button images in `src/assets/buttons/` (create the folder).
-
-2) Add this HTML where you want them to appear (e.g., in a page or the footer template `src/_includes/layouts/base.njk`):
-
-```html
-<div class="badges">
-  <a href="/" title="Home">
-    <img src="/assets/buttons/my-site.gif" width="88" height="31" loading="lazy" alt="My Site" />
-  </a>
-  <a href="/feed.xml" title="RSS">
-    <img src="/assets/buttons/rss.gif" width="88" height="31" loading="lazy" alt="RSS Feed" />
-  </a>
-</div>
-```
-
-3) Optional CSS for neat layout and crisp pixels (add to `src/assets/css/tailwind.css`):
-
-```css
-.badges { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-.badges img { image-rendering: pixelated; }
-```
-
-Tips:
-- Prefer hosting locally (`/assets/buttons/...`) so the images don’t disappear.
-- Always include `alt` text and `width/height` for accessibility and layout stability.
-- Use `loading="lazy"` so they don’t slow the page.
-
-More 88×31 resources:
-- Gallery: https://cyber.dabamos.de/88x31/
-- Button maker: https://websetsbylynn.neocities.org/88x31-button-maker/
-- Curated collections: https://anlucas.neocities.org/88x31Buttons
-
-### Join a Webring (share visitors with friendly sites)
-
-Webrings connect sites in a circle with simple “Previous/Next” links.
-
-Popular option:
-- XXIIVV Webring: https://webring.xxiivv.com/ (rules + join instructions in the repo)
-
-How to join (high level):
-1) Make a pull request to add your site to the webring list: https://github.com/XXIIVV/webring
-2) Choose an ID (often your domain without dots). You’ll use it in the links below.
-3) Add the webring links to your footer or a page.
-
-Copy/paste HTML (replace `your-id` with your chosen ID):
-
-```html
-<nav aria-label="Webring navigation" class="webring">
-  <a href="https://webring.xxiivv.com/prev/your-id" rel="nofollow" title="Previous site">← Prev</a>
-  <a href="https://webring.xxiivv.com/#your-id" rel="nofollow" title="Webring hub">
-    <img src="https://webring.xxiivv.com/icon.black.svg" alt="XXIIVV Webring" width="24" height="24" />
-  </a>
-  <a href="https://webring.xxiivv.com/next/your-id" rel="nofollow" title="Next site">Next →</a>
-  </nav>
-```
-
-Optional CSS (add to `src/assets/css/tailwind.css`):
-
-```css
-.webring { display: inline-flex; gap: 12px; align-items: center; }
-.webring a { text-decoration: none; }
-```
-
-Notes:
-- Keep the links visible so visitors can actually use the ring.
-- Use `rel="nofollow"` if you prefer; some rings recommend it.
-- If you leave the ring later, simply remove the links.
-
-Resources:
-- XXIIVV Webring — https://webring.xxiivv.com/
-- Join via GitHub — https://github.com/XXIIVV/webring
-
-Keep it accessible:
-- Ensure sufficient color contrast.
-- Don’t rely only on color to convey meaning.
-- Prefer CSS animations that respect “reduce motion”.
-
-Accessibility resources:
-- W3C WAI Accessibility Fundamentals — https://www.w3.org/WAI/fundamentals/
-- WAI Tutorials — https://www.w3.org/WAI/tutorials/
-
+layout: layouts/portfolio.njk
+title: Project Name
+description: >-
+  Short factual summary shown on the portfolio index and detail page.
+links:
+  repo: 'https://github.com/example/project'
+  demo: 'https://example.com'
+tech:
+  - Eleventy
+  - Netlify
+order: 120
 ---
+```
 
-## 9) Common questions
+Optional status fields:
 
-- Where do images go? Put files in `src/assets/` and reference with `/assets/...` URLs.
-- Can I change the menu? Edit `src/_includes/layouts/base.njk` and update the nav links.
-- How do I add social links? Edit `social` in `src/_data/site.json`.
+```yaml
+status: in-progress    # in-progress, early-access, paused, archived, or offline
+statusNote: >-
+  Short public explanation of the current state.
+repoPrivate: true      # renders a private-repository note instead of a repo link
+demoOffline: true      # renders an offline note instead of a demo link
+```
 
----
+Use `repoPrivate` or `demoOffline` instead of publishing links that are dead, private, or intentionally retired. Keep archived projects factual rather than quietly removing them.
 
-## 10) Next steps
+### Portfolio ordering
 
-- Write a welcome post: why your site exists and what you’ll write about.
-- Add a “Blogroll” (`src/blogroll.njk`) – link to sites you enjoy.
-- Explore the Categories page at `/categories/` and tag pages at `/tags/`.
+Orders are assigned in increments of 10 so new entries can be inserted without renumbering everything. Lower numbers appear first. Calgary Groups is currently first; legacy and less representative work appears later.
 
-You’ve got this. The web needs more personal, weird, welcoming spaces.
+### Portfolio screenshots
+
+Screenshots are named after the portfolio slug:
+
+```text
+src/assets/screenshots/<slug>-live.png
+```
+
+For `src/portfolio/calgary-groups.md`, the expected file is:
+
+```text
+src/assets/screenshots/calgary-groups-live.png
+```
+
+The build generates responsive AVIF, WebP, and JPEG variants automatically for both portfolio and showcase screenshots. You do not need to commit generated variants. If portfolio images look stale, retake them with:
+
+```bash
+npm run shots:portfolio:live
+```
+
+
+## Search
+
+The search index is generated at `/search.json` from blog post titles, descriptions, tags, and content. The main search box lazy-loads the FlexSearch engine and index only after a visitor starts searching. The dedicated `/search/` page loads them immediately because search intent is explicit.
+
+If search behaviour changes, run:
+
+```bash
+npx playwright test tests/e2e/search.spec.js --project=chromium
+```
+
+## Icons, Fonts, and Syntax Highlighting
+
+Do not add CDN links for these assets.
+
+- Icons use the `icon()` Nunjucks macro in `src/_includes/partials/icons.njk`.
+- Icon SVG data comes from the pinned `@fortawesome/fontawesome-free` package.
+- Fonts come from pinned Fontsource packages and are copied into `_site/assets/fonts/`.
+- Highlight.js is bundled at build time from `@highlightjs/cdn-assets` with only the grammars used by site content, and emitted only for pages containing `<pre>` blocks. If a new code language is added to content, add that grammar to the bundle list in `.eleventy.js`; the build validation is designed to catch omissions.
+- FlexSearch is copied from the pinned `flexsearch` package.
+
+If a new icon is needed, add its mapping in `src/_data/fontawesome.js`, then use the macro. Keep Font Awesome's embedded attribution comments intact.
+
+## Accessibility Expectations
+
+The site treats accessibility as a production requirement:
+
+- semantic headings and landmarks
+- keyboard-visible focus states
+- sufficient colour contrast in light and dark themes
+- reduced-motion and contrast toggles
+- no horizontal overflow on mobile
+- images need meaningful alt text unless decorative
+- controls need labels or accessible names
+
+Run the WCAG browser checks before merging broad template or CSS changes:
+
+```bash
+npx playwright test tests/e2e/accessibility-contrast.spec.js --project=chromium
+npx playwright test tests/e2e/accessibility.spec.js --project=chromium
+```
+
+## Feeds, Metadata, and Links
+
+The build generates:
+
+- `/feed.xml` as valid Atom XML
+- `/sitemap.xml`
+- `/robots.txt`
+- `/manifest.webmanifest`
+- canonical, Open Graph, Twitter Card, and JSON-LD metadata
+
+Local Open Graph images and internal links are validated by `npm run test:build`. If a link intentionally depends on a Netlify redirect, prefer linking the final destination when it is stable.
+
+## Contact Form Operations
+
+The contact form uses Netlify Forms and a honeypot field. Operational setup is documented in `docs/NETLIFY_FORMS_SETUP.md`.
+
+Do not remove these pieces from the form:
+
+- `data-netlify="true"`
+- `name="contact"`
+- the hidden `form-name` input
+- `netlify-honeypot="bot-field"`
+- the honeypot input itself
+
+## Security and Privacy Practices
+
+- Keep dependencies pinned and use the committed lockfile.
+- Do not commit secrets or API tokens.
+- Render third-party content with DOM APIs and `textContent`.
+- Avoid inline JavaScript event handlers.
+- Preserve the Content Security Policy in `netlify.toml` when adding third-party assets.
+- Prefer self-hosted static assets when practical.
+
+## Deployment
+
+Netlify runs `npm run build` and publishes `_site/`. `netlify.toml` controls the Node version, redirects, feed content type, and security headers.
+
+Before deploying significant work:
+
+```bash
+npm test
+```
+
+Then inspect the deploy preview or production deploy for:
+
+- feed validity
+- canonical/OG metadata
+- portfolio images
+- mobile layout
+- browser console errors
+
+## Archiving Convention
+
+Prefer archiving retired files under `_archive/` rather than permanently deleting them. Archived material should have a dated directory name, for example:
+
+```text
+_archive/example-retirement-2026-12-29/
+```
+
+Do not treat `_archive/` as active source code; it is not part of the Eleventy input tree.
