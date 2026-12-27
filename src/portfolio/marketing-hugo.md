@@ -1,26 +1,27 @@
 ---
 layout: layouts/portfolio.njk
-title: Marketing — Case Study Portfolio on Hugo
-description: A marketing portfolio showcasing in‑depth strategies, experiences, and case studies. Built with Hugo, deployed on Netlify, inspired by StaticMania’s Portio.
+title: brennanbrown.ca — Active Personal Portfolio
+description: >-
+  Brennan Kenneth Brown's active personal portfolio, built with Hugo and
+  deployed on Netlify, presenting writing, open-source work, services, and Berry
+  House.
 links:
-  repo: https://github.com/brennanbrown/marketing
-  demo: https://brennanbrown.ca
+  repo: 'https://github.com/brennanbrown/marketing'
+  demo: 'https://brennanbrown.ca'
 tech:
   - Hugo
   - HTML
   - CSS
   - SCSS
   - Netlify
-  - Forestry CMS
-docsDescription: "A marketing portfolio showcasing in-depth marketing strategies, experiences, and case studies. It is created with Hugo and hosted on Netlify, featuring a design inspired by the Portio template by StaticMania."
-docsTechnologies: "Hugo, HTML, SCSS, Netlify, Forestry CMS"
+order: 45
 ---
-
-This site collects long‑form case studies and practical marketing artifacts. It emphasizes readable typography, fast navigation, and a structure suitable for real‑world portfolios rather than superficial landing pages.
+This is Brennan's current active personal marketing site at brennanbrown.ca. It presents his writing, open-source work, services, and Berry House in one fast static site.
 
 Highlights:
 
-- Hugo pipelines for fast builds and simple content modeling
-- Deployed on Netlify with straightforward previews and rollbacks
-- Content managed via Forestry CMS
-- Case‑study focused IA with clear CTAs and contact paths
+- Hugo static site deployed on Netlify
+- Fast, framework-light front end with readable typography
+- Clear contact paths for Berry House and direct client work
+- Integrated links to projects, writing, résumé, and independent sites
+- Current personal positioning rather than a frozen historical portfolio
