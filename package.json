@@ -24,7 +24,7 @@
     "@11ty/eleventy": "3.2.0",
     "@axe-core/playwright": "4.14.1",
     "@fontsource/public-sans": "5.3.1",
-    "@fontsource/young-serif": "5.3.1",
+    "@fontsource/young-serif": "6.0.0",
     "@fortawesome/fontawesome-free": "7.3.1",
     "@highlightjs/cdn-assets": "11.13.0",
     "@playwright/test": "1.66.1",
