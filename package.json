@@ -32,7 +32,7 @@
     "axe-core": "4.14.1",
     "concurrently": "10.1.0",
     "cssnano": "10.2.0",
-    "fast-xml-parser": "5.12.1",
+    "fast-xml-parser": "5.12.2",
     "flexsearch": "0.8.212",
     "postcss": "8.5.35",
     "sharp": "0.35.6",
